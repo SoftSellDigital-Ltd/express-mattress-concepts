@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Express Mattress – Option 3 (Sleep Match)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Calm editorial page; the live matcher is the hero. Brand plum + violet, with rose and peach as the colour splash */
+:root{
+  --plum:#3f0541; --plum-dk:#230025; --violet:#7a2a8c; --lav:#b76cff; --accent:#c58bff;
+  --rose:#e0559b; --peach:#ff9f7a; --sun:#ffd27a;
+  --paper:#fbf8f4; --mist:#f3eaf6; --line:#e6dce8; --ink:#1f1424; --text:#54485a;
+  --grad:linear-gradient(100deg,var(--lav),var(--rose) 60%,var(--peach));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--text);font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.serif em{font-style:italic;font-weight:400;background:linear-gradient(100deg,var(--violet),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:12px}
+
+/* header */
+header{padding:16px 0;position:sticky;top:0;background:rgba(251,248,244,.9);backdrop-filter:blur(12px);z-index:30}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header .logo img{height:56px;width:auto}
+header nav{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px}
+header nav a{padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink)}
+header nav a.on{background:var(--plum);color:#fff}
+header nav a:hover:not(.on){background:var(--mist)}
+.hr{display:flex;gap:10px;align-items:center}
+.circle{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;position:relative}
+.circle svg{width:20px;height:20px;color:var(--ink)}
+.circle i{position:absolute;top:-3px;right:-3px;background:var(--rose);color:#fff;font-style:normal;font-size:11px;font-weight:800;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+@media(max-width:960px){header nav{display:none}header .logo img{height:44px}}
+
+/* hero */
+.hero{padding:36px 0 90px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none}
+.hero::before{width:460px;height:460px;left:-140px;top:40px;background:radial-gradient(circle,var(--lav),transparent 70%)}
+.hero::after{width:420px;height:420px;left:300px;top:320px;background:radial-gradient(circle,var(--peach),transparent 70%);opacity:.4}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,5.6vw,76px);line-height:1.02}
+.hero p.lead{font-size:19px;margin:22px 0 28px;max-width:470px}
+.moon{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:26px}
+.moon span{width:28px;height:28px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:14px}
+.assure{display:grid;gap:12px;margin-top:10px}
+.assure div{display:flex;gap:12px;align-items:center;font-weight:600;color:var(--ink)}
+.assure b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:none;color:#fff}
+.assure div:nth-child(1) b{background:var(--lav)}.assure div:nth-child(2) b{background:var(--rose)}.assure div:nth-child(3) b{background:var(--peach)}
+.skip{display:inline-block;margin-top:28px;font-weight:700;color:var(--plum);border-bottom:2px solid var(--rose)}
+
+/* matcher */
+.matcher{background:linear-gradient(160deg,var(--plum-dk),var(--plum) 55%,#6a1466);border-radius:32px;color:#fff;padding:30px;position:relative;overflow:hidden;box-shadow:0 40px 80px -20px rgba(63,5,65,.45)}
+.matcher::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff9,transparent),radial-gradient(1px 1px at 70% 15%,#fff8,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff6,transparent),radial-gradient(1px 1px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 10% 70%,#fff5,transparent),radial-gradient(1.2px 1.2px at 55% 45%,#fff5,transparent);pointer-events:none}
+.matcher::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(224,85,155,.55),transparent 70%);pointer-events:none}
+.matcher > *{position:relative;z-index:1}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px}
+.mhead h2{font-family:Fraunces;font-weight:600;font-size:26px}
+.demo-chip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:999px;color:#f3e6f6;cursor:pointer}
+.demo-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--peach);animation:pulse 1.2s infinite}
+.demo-chip.idle .dot{animation:none;background:var(--sun)}
+@keyframes pulse{50%{opacity:.3}}
+.progress{height:6px;background:rgba(255,255,255,.12);border-radius:999px;margin:8px 0 22px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .4s}
+.q{margin-bottom:18px;transition:opacity .3s}
+.q label.t{display:flex;justify-content:space-between;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#f0c6de;margin-bottom:9px}
+.q label.t small{text-transform:none;letter-spacing:0;font-weight:600;color:#cdb6d4;font-size:12.5px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts.two{grid-template-columns:repeat(2,1fr)}
+.opt{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 8px;text-align:center;cursor:pointer;font-weight:600;font-size:14px;transition:.18s;color:#fff}
+.opt .e{font-size:22px;display:block;margin-bottom:2px}
+.opt:hover{background:rgba(255,255,255,.13)}
+.opt:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+.opt.on{background:#fff;color:var(--plum);border-color:#fff;box-shadow:0 0 0 3px rgba(224,85,155,.45)}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:var(--rose)}
+.range output{font-family:Fraunces;font-size:22px;min-width:84px;text-align:right}
+.results{background:#fff;color:var(--ink);border-radius:22px;padding:16px;margin-top:4px}
+.results .rh{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 12px;gap:10px}
+.results .rh b{font-family:Fraunces;font-size:18px}
+.results .rh span{font-size:12.5px;color:var(--text);text-align:right}
+.rlist{display:grid;gap:10px}
+.ritem{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:16px;border:1px solid var(--line);transition:background .2s,border-color .2s;animation:rin .45s both}
+.ritem:nth-child(2){animation-delay:.06s}.ritem:nth-child(3){animation-delay:.12s}
+@keyframes rin{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ritem:hover{background:var(--mist)}
+.ritem img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ritem small{color:var(--violet);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.ritem h4{font-size:15px;line-height:1.25}
+.why{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.why span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.why span:nth-child(1){background:#f1e4ff;color:#5b1f8a}
+.why span:nth-child(2){background:#ffe3ef;color:#9a1f5c}
+.why span:nth-child(3){background:#ffeadf;color:#9a4521}
+.mbar{height:5px;background:var(--mist);border-radius:999px;margin-top:7px;overflow:hidden;max-width:220px}
+.mbar i{display:block;height:100%;background:var(--grad);border-radius:999px;transition:width .6s}
+.ritem .p{font-family:Fraunces;font-weight:600;font-size:19px;text-align:right}
+.ritem .p i{display:block;font-family:Manrope;font-style:normal;font-size:11px;color:var(--text);font-weight:500}
+.ritem .p em{display:block;font-family:Manrope;font-style:normal;font-size:12px;font-weight:800;color:var(--rose);margin-top:4px}
+.ritem.top{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box}
+.ritem.top .tbadge{display:inline-block;background:var(--grad);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.ractions{display:flex;gap:8px;margin-top:12px}
+.ractions a{flex:1;text-align:center;font-weight:700;font-size:14px;padding:11px;border-radius:999px}
+.ractions a:first-child{background:var(--plum);color:#fff}
+.ractions a:last-child{border:1.5px solid var(--line);color:var(--plum)}
+.empty{padding:18px;text-align:center;font-size:14px}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.opts{grid-template-columns:repeat(2,1fr)}.matcher{padding:22px}}
+
+/* comfort scale */
+.scale-sec{padding:90px 0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh{text-align:center;max-width:660px;margin:0 auto 46px}
+.sh h2{font-size:clamp(34px,4vw,52px);line-height:1.08;text-wrap:balance}
+.sh p{margin-top:12px;font-size:17px}
+.scale{position:relative;padding-top:20px}
+.bar{height:16px;border-radius:999px;background:linear-gradient(90deg,#f0e2ff,var(--lav) 25%,var(--rose) 55%,var(--violet) 78%,var(--plum-dk));position:relative}
+.you{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--plum);transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.3,1.4,.5,1);box-shadow:0 6px 16px rgba(63,5,65,.3)}
+.you::after{content:"Your ideal";position:absolute;top:30px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ticks{display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px;font-weight:700;font-size:13px;color:var(--ink);text-align:center}
+.pins{position:relative;height:160px;margin-bottom:8px}
+.pin{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .3s,opacity .3s}
+.pin img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 10px 24px rgba(63,5,65,.2);transition:.3s}
+.pin span{font-size:12.5px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pin::after{content:"";width:2px;height:14px;background:var(--plum);opacity:.4}
+.pin b{position:absolute;top:-8px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;font-size:12px;display:none;place-items:center}
+.pin.match{transform:translateX(-50%) translateY(-8px)}
+.pin.match img{border-color:var(--rose);box-shadow:0 14px 30px rgba(224,85,155,.4)}
+.pin.match b{display:grid}
+.pin.dim{opacity:.45}
+@media(max-width:800px){.pin img{width:54px;height:54px}.pin span{display:none}}
+
+/* sleepers */
+section{padding:96px 0}
+.sleepers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sl{border-radius:26px;padding:28px 24px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s;cursor:pointer;text-align:left;border:0;color:var(--text)}
+.sl:hover{transform:translateY(-5px);box-shadow:0 24px 50px -12px rgba(63,5,65,.25)}
+.sl:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.sl .fig{height:90px;display:flex;align-items:center}
+.sl h3{font-size:26px;margin:16px 0 6px}
+.sl p{font-size:14.5px}
+.sl .go{margin-top:18px;font-weight:800;color:var(--plum);font-size:14px}
+.sl.s1{background:#ecdfff}.sl.s2{background:#ffe0ec}.sl.s3{background:#ffe7da}
+.sl.s4{background:linear-gradient(150deg,var(--plum),#6a1466);color:#ecd9f0}
+.sl.s4 h3{color:#fff}.sl.s4 .go{color:var(--sun)}
+@media(max-width:960px){.sleepers{grid-template-columns:1fr 1fr}}
+
+/* journey */
+.journey{background:linear-gradient(130deg,var(--plum-dk),var(--plum) 60%,#5d1260);color:#dcc8e1;border-radius:40px;padding:70px 56px;position:relative;overflow:hidden}
+.journey::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,159,122,.45),transparent 70%)}
+.journey > *{position:relative;z-index:1}
+.journey .kicker{color:var(--peach)}
+.journey h2{color:#fff;font-size:clamp(32px,4vw,50px);max-width:640px;line-height:1.08}
+.journey .serif em{background:linear-gradient(100deg,var(--accent),var(--peach));-webkit-background-clip:text;background-clip:text}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 8px,transparent 8px 16px)}
+.st{position:relative;padding-right:20px}
+.st .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Fraunces;font-size:22px;margin-bottom:18px}
+.st:nth-child(1) .n{background:var(--lav)}.st:nth-child(2) .n{background:var(--rose)}.st:nth-child(3) .n{background:var(--peach)}.st:nth-child(4) .n{background:var(--sun);color:var(--plum-dk)}
+.st h4{color:#fff;font-size:18px;margin-bottom:6px}
+.st p{font-size:14.5px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:30px}.steps::before{display:none}.journey{padding:40px 26px}}
+
+/* own range */
+.own{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.own .im{border-radius:32px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:-18px 24px 0 -2px #ffe0ec,0 30px 60px -20px rgba(63,5,65,.5)}
+.own h2{font-size:clamp(36px,4.4vw,58px);line-height:1.05}
+.own p{font-size:18px;margin:18px 0 26px}
+.own ul{list-style:none;display:grid;gap:12px;margin-bottom:30px}
+.own li{display:flex;gap:12px;font-weight:600;color:var(--ink)}
+.own li::before{content:"";width:20px;height:20px;flex:none;margin-top:3px;background:var(--grad);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--plum);color:#fff;font-weight:700;padding:16px 28px;border-radius:999px;transition:.2s}
+.btn:hover{background:var(--plum-dk)}
+.btn.light{background:#fff;color:var(--plum);border:1.5px solid var(--line)}
+@media(max-width:900px){.own{grid-template-columns:1fr}}
+
+/* brands */
+.brandrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.brandrow a{padding:12px 22px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;color:var(--ink);transition:.2s}
+.brandrow a:hover{background:var(--grad);color:#fff;border-color:transparent}
+
+/* journal */
+.journal{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+.jbig{background:linear-gradient(150deg,#ecdfff,#ffe0ec 70%,#ffe7da);border-radius:30px;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px}
+.jbig h3{font-size:36px;line-height:1.1;margin:10px 0 14px}
+.jstack{display:grid;gap:22px}
+.jsm{border:1px solid var(--line);border-radius:24px;padding:26px;background:#fff}
+.jsm h3{font-size:22px;line-height:1.2;margin:8px 0}
+.jsm small,.jbig small{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+@media(max-width:900px){.journal{grid-template-columns:1fr}}
+
+footer{background:var(--plum);color:#d8c4dd;padding:70px 0 90px;margin-top:40px;border-radius:40px 40px 0 0}
+footer .top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.flogo{width:200px;aspect-ratio:1/.378;overflow:hidden;margin-bottom:18px}
+.flogo img{width:129.7%;max-width:none;margin-left:-16.2%;margin-top:-8.65%}
+footer h4{color:#fff;margin-bottom:14px;font-size:15px}
+footer ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
+footer a:hover{color:var(--accent)}
+footer form{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:5px;margin-top:16px;max-width:380px}
+footer input{flex:1;background:transparent;border:0;color:#fff;padding:10px 16px;font:inherit;outline:0;min-width:0}
+footer input::placeholder{color:#bda5c4}
+footer button{background:var(--grad);color:#fff;border:0;border-radius:999px;padding:0 20px;font:800 14px Manrope}
+footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:50px;padding-top:22px;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){footer .top{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){footer .top,.steps,.sleepers{grid-template-columns:1fr}.wrap{padding:0 18px}.ritem{grid-template-columns:52px 1fr auto}.ritem img{width:52px;height:52px}.opts.three{grid-template-columns:1fr}}
+html,body{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;gap:4px;align-items:center;background:#1a0420;border:1px solid #5b1268;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 13px Poppins,Manrope,Inter,system-ui,sans-serif;max-width:calc(100vw - 24px);overflow-x:auto;white-space:nowrap}.switch a{color:#e6d4ea;padding:8px 14px;border-radius:999px;text-decoration:none}.switch a:hover{background:#3f0541;color:#fff}.switch a.on{background:#fff;color:#3f0541}.switch span{color:#a58aad;font-weight:500;font-size:11.5px;padding:0 12px}@media(max-width:800px){.switch span{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#"><img src="assets/logo-dark.webp" alt="Express Mattress – Your next mattress, now"></a>
+  <nav><a class="on" href="#matcher">Find my mattress</a><a href="#">Mattresses</a><a href="#">Beds</a><a href="#">Pillows</a><a href="#">Offers</a></nav>
+  <div class="hr">
+    <a class="circle" href="#" aria-label="Search"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    <a class="circle" href="#" aria-label="Basket"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11zM9 8V6a3 3 0 0 1 6 0v2"/></svg><i>2</i></a>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="moon"><span>☾</span>Matched in 30 seconds. No sales pitch.</div>
+    <h1 class="serif">Tell us how you sleep. <em>We'll find your mattress.</em></h1>
+    <p class="lead">Hundreds of mattresses from top brands, narrowed to the few that suit you. Answer four quick questions and watch your matches update live.</p>
+    <div class="assure">
+      <div><b>✓</b>Free rapid delivery on top brands</div>
+      <div><b>✓</b>Spread the cost with Klarna</div>
+      <div><b>✓</b>7-day money back promise</div>
+    </div>
+    <a class="skip" href="#">Rather browse everything? Shop all mattresses →</a>
+  </div>
+
+  <div class="matcher" id="matcher">
+    <div class="mhead"><h2>Your sleep match</h2><button class="demo-chip" id="demoChip" type="button"><span class="dot"></span><span id="demoTxt">Showing an example</span></button></div>
+    <div class="progress"><i id="prog"></i></div>
+
+    <div class="q"><label class="t">1 · How do you mostly sleep?</label>
+      <div class="opts" data-q="pos">
+        <button class="opt" id="pos-side" data-v="side"><span class="e">🌙</span>Side</button>
+        <button class="opt" id="pos-back" data-v="back"><span class="e">🛌</span>Back</button>
+        <button class="opt" id="pos-front" data-v="front"><span class="e">😴</span>Front</button>
+        <button class="opt" id="pos-mix" data-v="mix"><span class="e">🔄</span>All over</button>
+      </div></div>
+    <div class="q"><label class="t">2 · Do you sleep hot?</label>
+      <div class="opts three" data-q="hot">
+        <button class="opt" id="hot-yes" data-v="yes">🔥 Always</button>
+        <button class="opt" id="hot-some" data-v="some">Sometimes</button>
+        <button class="opt" id="hot-no" data-v="no">❄️ Rarely</button>
+      </div></div>
+    <div class="q"><label class="t">3 · Sharing the bed?</label>
+      <div class="opts two" data-q="share">
+        <button class="opt" id="share-solo" data-v="solo">Just me</button>
+        <button class="opt" id="share-partner" data-v="partner">With a partner</button>
+      </div></div>
+    <div class="q"><label class="t">4 · Budget <small>double size</small></label>
+      <div class="range"><input type="range" id="budget" min="200" max="1700" step="25" value="600" aria-label="Budget"><output id="bout">£600</output></div></div>
+
+    <div class="results" aria-live="polite">
+      <div class="rh"><b>Your top matches</b><span id="count"></span></div>
+      <div class="rlist" id="rlist"></div>
+      <div class="ractions"><a href="#">Compare these 3</a><a href="#">Email me my matches</a></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="scale-sec"><div class="wrap">
+  <div class="sh"><span class="kicker">The comfort scale</span><h2 class="serif">Soft, firm, or <em>somewhere between?</em></h2><p>Every mattress on one simple scale. Your answers above move the marker to your ideal feel and light up your matches.</p></div>
+  <div class="scale">
+    <div class="pins" id="pins"></div>
+    <div class="bar"><div class="you" id="you" style="left:50%"></div></div>
+    <div class="ticks"><span>Soft</span><span>Medium-soft</span><span>Medium</span><span>Medium-firm</span><span>Firm</span></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="sh"><span class="kicker">Shop by sleeper</span><h2 class="serif">Made for the way <em>you</em> sleep</h2><p>Tap a card and we'll fill in the matcher for you.</p></div>
+  <div class="sleepers">
+    <button class="sl s1" type="button" data-pos="side"><div class="fig"><svg width="120" height="60" viewBox="0 0 120 60" fill="none" stroke="#5b1f8a" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="22" r="9"/><path d="M30 26c20 2 30-4 50 2s20 18 34 14M30 34c18 6 34 0 52 6"/><path d="M4 50h112" opacity=".3"/></svg></div><div><h3 class="serif">Side sleepers</h3><p>Pressure relief for shoulders and hips. Softer, deeper comfort layers.</p><div class="go">Match me →</div></div></button>
+    <button class="sl s2" type="button" data-pos="back"><div class="fig"><svg width="120" height="60" viewBox="0 0 120 60" fill="none" stroke="#9a1f5c" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="30" r="9"/><path d="M26 30h84M30 24h60"/><path d="M4 44h112" opacity=".3"/></svg></div><div><h3 class="serif">Back sleepers</h3><p>Even support that keeps your spine aligned. Medium to medium-firm.</p><div class="go">Match me →</div></div></button>
+    <button class="sl s3" type="button" data-pos="front"><div class="fig"><svg width="120" height="60" viewBox="0 0 120 60" fill="none" stroke="#9a4521" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="34" r="9"/><path d="M26 36h84M34 42h56"/><path d="M4 50h112" opacity=".3"/></svg></div><div><h3 class="serif">Front sleepers</h3><p>Firmer surfaces stop hips sinking. Look for supportive pocket springs.</p><div class="go">Match me →</div></div></button>
+    <button class="sl s4" type="button" data-hot="yes"><div class="fig"><svg width="120" height="60" viewBox="0 0 120 60" fill="none" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M20 30a20 20 0 1 0 30-17 16 16 0 0 1-30 17z"/><circle cx="80" cy="16" r="2"/><circle cx="100" cy="34" r="2"/><circle cx="72" cy="44" r="2"/></svg></div><div><h3 class="serif">Hot sleepers</h3><p>Cooling covers, breathable natural fillings and airflow-friendly hybrids.</p><div class="go">Match me →</div></div></button>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="journey">
+    <span class="kicker">The Express way</span>
+    <h2 class="serif">From click to <em>first good night</em>, without the hassle.</h2>
+    <div class="steps">
+      <div class="st"><div class="n">1</div><h4>Match</h4><p>Use the sleep match or pop into our Tarleton showroom to try them out.</p></div>
+      <div class="st"><div class="n">2</div><h4>Order</h4><p>Pay now, or spread it with Klarna or PayPal. Secure checkout.</p></div>
+      <div class="st"><div class="n">3</div><h4>Delivered free</h4><p>Rapid, free delivery on top brands to the UK mainland.</p></div>
+      <div class="st"><div class="n">☾</div><h4>Sleep better</h4><p>Not right? You have 7 days to get your money back.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap own">
+  <div class="im"><img src="assets/luvia.png" alt="Luvia Relax mattress"></div>
+  <div>
+    <span class="kicker">Only at Express Mattress</span>
+    <h2 class="serif">Luvia. <em>Our own, made for relaxing.</em></h2>
+    <p>Our signature mattress: a plush pillow top over pocket springs, at a price the big brands can't touch.</p>
+    <ul><li>Pillow-top comfort over pocket springs</li><li>Medium-soft feel, ideal for side sleepers</li><li>From £375, delivered free</li></ul>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#">Discover Luvia →</a><a class="btn light" href="#">Compare mattresses</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh" style="margin-bottom:30px"><span class="kicker">Authorised stockists</span><h2 class="serif" style="font-size:36px">Every brand worth sleeping on</h2></div>
+  <div class="brandrow"><a href="#">Sealy</a><a href="#">Silentnight</a><a href="#">Relyon</a><a href="#">Nectar</a><a href="#">Breasley</a><a href="#">Dunlopillo</a><a href="#">MLILY</a><a href="#">Dormeo</a><a href="#">Shakespeare</a><a href="#">Harrison Spinks</a><a href="#">Baker &amp; Wells</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh" style="margin-bottom:30px"><span class="kicker">The sleep journal</span><h2 class="serif" style="font-size:36px">Advice from people who <em>know beds</em></h2></div>
+  <div class="journal">
+    <a class="jbig" href="#"><small>Buying guide · 6 min read</small><h3 class="serif">Choosing the right mattress for your sleeping position</h3><span style="font-weight:700;color:var(--plum)">Read the guide →</span></a>
+    <div class="jstack">
+      <a class="jsm" href="#"><small>Advice</small><h3 class="serif">Why investing in a quality mattress pays off</h3><span style="font-weight:700;color:var(--plum);font-size:14px">Read →</span></a>
+      <a class="jsm" href="#"><small>History</small><h3 class="serif">From straw to springs: a sleepy history of the mattress</h3><span style="font-weight:700;color:var(--plum);font-size:14px">Read →</span></a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="top">
+    <div>
+      <div class="flogo"><img src="assets/logo-white.png" alt="Express Mattress"></div>
+      <p>Sleep tips and first dibs on offers, once a fortnight.</p>
+      <form onsubmit="return false"><input placeholder="Email address" aria-label="Email address"><button>Join</button></form>
+    </div>
+    <div><h4>Shop</h4><ul><li><a href="#">Find my mattress</a></li><li><a href="#">Mattresses</a></li><li><a href="#">Beds &amp; frames</a></li><li><a href="#">Pillows</a></li><li><a href="#">Offers</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#">Contact</a></li><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+    <div><h4>Showroom</h4><ul><li>Blackgate Lane Retail Park</li><li>Tarleton PR4 6NP</li><li>Mon–Sat 9:30–4:30</li><li><a href="#" style="color:#fff;font-weight:700">01772 755 152</a></li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 Express Mattress Ltd</span><span>Klarna · PayPal · Visa · Mastercard</span></div>
+</div></footer>
+
+<nav class="switch" aria-label="Concept options"><a href="index.html">All concepts</a><a href="option-1-refined.html" data-o="1">Option 1 · Refined</a><a href="option-2-bold.html" data-o="2">Option 2 · Bold</a><a href="option-3-sleep-match.html" class="on" data-o="3">Option 3 · Sleep Match</a><span>Concept by SoftSell Digital · not the live site</span></nav>
+
+<script>
+// Mockup data. f = firmness 1 (soft) to 5 (firm); cool and iso (motion isolation) scored 1-3; x = position on comfort scale
+const P=[
+  {id:'luvia',n:'Luvia Relax Mattress',b:'Express Mattress',p:375,img:'luvia.png',f:2,cool:1,iso:2,x:22,tag:'Plush pillow top'},
+  {id:'nmem',n:'Nectar Memory Foam',b:'Nectar',p:349,img:'nectar-memory.webp',f:3,cool:1,iso:3,x:40,tag:'Contouring memory foam'},
+  {id:'nhyb',n:'Nectar Premier Hybrid',b:'Nectar',p:599,img:'nectar-hybrid.webp',f:3,cool:2,iso:3,tag:'Springs + foam hybrid'},
+  {id:'uno',n:'Uno Comfort Pocket Memory 2000',b:'Breasley',p:306,img:'breasley-uno.webp',f:3,cool:1,iso:3,x:55,tag:'2000 pocket springs'},
+  {id:'merino',n:'Natural Merino 1500',b:'Shakespeare',p:458,img:'shakespeare-merino.jpg',f:4,cool:3,iso:2,x:68,tag:'Natural merino wool'},
+  {id:'bw',n:'Memory Comfort 1000',b:'Baker & Wells',p:224,img:'bakerwells-1000.webp',f:4,cool:3,iso:3,x:84,tag:'Coolmax cover'},
+  {id:'bal',n:'Relyon Balmoral',b:'Relyon',p:1659,img:'relyon-balmoral.jpg',f:4,cool:3,iso:2,tag:'Hand-made natural fillings'}
+];
+const ideal={side:2,back:3.5,front:4.5,mix:3};
+const posWord={side:'side',back:'back',front:'front',mix:'combination'};
+const state={pos:null,hot:null,share:null,budget:600};
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// comfort scale pins
+$('pins').innerHTML=P.filter(x=>x.x).map(x=>`<a class="pin" href="#" data-id="${x.id}" style="left:${x.x}%"><b></b><img src="assets/${x.img}" alt=""><span>${x.n.split(' ').slice(0,2).join(' ')}</span></a>`).join('');
+
+function score(x){
+  let s=100,why=[];
+  if(state.pos){const d=Math.abs(ideal[state.pos]-x.f);s-=d*16;if(d<=1)why.push(`Right feel for ${posWord[state.pos]} sleepers`);}
+  if(state.hot){const w=state.hot==='yes'?12:state.hot==='some'?5:0;s-=(3-x.cool)*w;if(state.hot!=='no'&&x.cool>=2)why.push('Sleeps cool');}
+  if(state.share==='partner'){s-=(3-x.iso)*7;if(x.iso===3)why.push('Less partner disturbance');}
+  if(x.p<=state.budget*0.7)why.push('Well under budget');
+  if(!why.length)why.push(x.tag);
+  return {...x,s:Math.max(52,Math.min(99,Math.round(s))),why:why.slice(0,3)};
+}
+function render(){
+  const answered=['pos','hot','share'].filter(k=>state[k]).length;
+  $('prog').style.width=((answered+(state.budgetTouched?1:0))/4*100)+'%';
+  document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',state[g.dataset.q]===b.dataset.v)));
+  $('budget').value=state.budget;$('bout').textContent='£'+state.budget;
+  const all=P.map(score);
+  const list=all.filter(x=>x.p<=state.budget).sort((a,b)=>b.s-a.s).slice(0,3);
+  $('count').textContent=list.length?`${list.length} of ${P.length} fit your budget`:'';
+  $('rlist').innerHTML=list.length?list.map((x,i)=>`
+    <a class="ritem ${i===0&&answered?'top':''}" href="#">
+      <img src="assets/${x.img}" alt="">
+      <div><small>${x.b}</small>${i===0&&answered?'<span class="tbadge">Best match</span>':''}<h4>${x.n}</h4>
+        <div class="why">${x.why.map(w=>`<span>${w}</span>`).join('')}</div>
+        ${answered?`<div class="mbar"><i style="width:${x.s}%"></i></div>`:''}</div>
+      <div class="p"><i>from</i>£${x.p.toLocaleString()}${answered?`<em>${x.s}% match</em>`:''}</div>
+    </a>`).join(''):'<div class="empty">Nothing under this budget yet. Nudge the slider up to see more.</div>';
+  // comfort scale follows the answers
+  const f=state.pos?ideal[state.pos]:3;
+  $('you').style.left=(10+(f-1)/4*80)+'%';
+  const ids=list.map(x=>x.id);
+  document.querySelectorAll('.pin').forEach(p=>{const r=ids.indexOf(p.dataset.id);p.classList.toggle('match',r>-1&&answered>0);p.classList.toggle('dim',r===-1&&answered>0);p.querySelector('b').textContent=r>-1?r+1:'';});
+}
+
+// demo: fills itself in with an example until the visitor takes over
+let demoOn=true,timers=[];
+function setDemo(on,txt){demoOn=on;$('demoTxt').textContent=txt;$('demoChip').classList.toggle('idle',!on);}
+function stopDemo(){if(!demoOn)return;timers.forEach(clearTimeout);timers=[];setDemo(false,'Replay example');}
+function runDemo(){
+  timers.forEach(clearTimeout);timers=[];
+  Object.assign(state,{pos:null,hot:null,share:null,budget:600,budgetTouched:false});render();
+  setDemo(true,'Showing an example');
+  const steps=[()=>state.pos='side',()=>state.hot='some',()=>state.share='partner',()=>{state.budget=500;state.budgetTouched=true},()=>state.budget=450];
+  if(reduce){steps.forEach(s=>s());render();setDemo(false,'Example answers · change any');demoOn=true;return;}
+  steps.forEach((s,i)=>timers.push(setTimeout(()=>{s();render();},900+i*900)));
+  timers.push(setTimeout(()=>setDemo(true,'Example answers · change any'),900+steps.length*900));
+}
+$('demoChip').addEventListener('click',()=>{if(demoOn){stopDemo();Object.assign(state,{pos:null,hot:null,share:null,budget:600,budgetTouched:false});render();}else runDemo();});
+
+document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  if(demoOn){stopDemo();Object.assign(state,{pos:null,hot:null,share:null,budget:600,budgetTouched:false});}
+  state[g.dataset.q]=b.dataset.v;render();
+}));
+$('budget').addEventListener('input',e=>{if(demoOn)stopDemo();state.budget=+e.target.value;state.budgetTouched=true;render();});
+
+// sleeper cards pre-fill the matcher
+document.querySelectorAll('.sl').forEach(c=>c.addEventListener('click',()=>{
+  stopDemo();
+  if(c.dataset.pos)state.pos=c.dataset.pos;
+  if(c.dataset.hot)state.hot=c.dataset.hot;
+  render();
+  $('matcher').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+}));
+
+runDemo();
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Express Mattress – Option 2 (Bold)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#14001a; --plum-dk:#230025; --plum:#3f0541; --plum-2:#5b0d63; --violet:#b76cff;
+  --accent:#c58bff; --cream:#f6f1f7; --ink:#14001a; --muted:#b9a5bf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--night);color:#fff;font-size:16px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.disp{font-family:Archivo,sans-serif;font-stretch:100%;font-weight:800;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+.cond{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+
+/* Nav */
+header{position:absolute;top:0;left:0;right:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px;gap:24px}
+.logo{width:200px;aspect-ratio:1/.378;overflow:hidden;flex:none}
+.logo img{width:129.7%;max-width:none;margin-left:-16.2%;margin-top:-8.65%}
+header nav{display:flex;gap:34px;font-weight:600;font-size:15px}
+header nav a{opacity:.85}
+header nav a:hover{opacity:1;color:var(--accent)}
+.hright{display:flex;gap:12px;align-items:center}
+.pill{border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.pill.solid{background:var(--accent);border-color:var(--accent);color:var(--night)}
+@media(max-width:1000px){header nav{display:none}.logo{width:150px}.hright .pill:first-child{display:none}}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:max(760px,100vh);background:radial-gradient(ellipse at 80% 40%,#5b0d63 0%,var(--plum-dk) 40%,var(--night) 75%);overflow:hidden;display:flex;align-items:center}
+.hero .chev{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);width:62vw;max-width:900px;opacity:.95;filter:drop-shadow(0 40px 80px rgba(183,108,255,.35))}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:60px}
+.hero h1{font-size:clamp(52px,6.6vw,112px)}
+.hero .txt{max-width:58%}
+@media(max-width:1000px){.hero .txt{max-width:none}}
+.hero h1 .o{color:#e9dcef}
+.hero h1 .c{color:var(--accent)}
+.hero-row{display:flex;flex-direction:column;gap:30px;margin-top:36px}
+.hero-row p{max-width:430px;font-size:19px;color:#dccde1}
+.hero-row .btns{display:flex;gap:14px;flex-wrap:wrap}
+.big-btn{display:inline-flex;align-items:center;gap:14px;background:var(--accent);color:var(--night);font-family:Archivo;font-stretch:100%;font-weight:700;font-size:16px;padding:19px 30px;border-radius:999px;transition:.2s}
+.big-btn:hover{background:#fff;transform:translateY(-2px)}
+.big-btn.out{background:transparent;color:#fff;border:2px solid #fff}
+.big-btn.out:hover{background:#fff;color:var(--night)}
+.mat-wrap{position:absolute;right:5vw;top:50%;transform:translateY(-42%) rotate(-4deg);width:min(34vw,500px);z-index:1}
+.hero-mat{border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);border:6px solid rgba(255,255,255,.06)}
+.price-badge{position:absolute;left:-60px;top:-50px;z-index:3;width:150px;height:150px;border-radius:50%;background:var(--accent);color:var(--night);display:grid;place-items:center;text-align:center;transform:rotate(-12deg)}
+.price-badge b{font-family:Archivo;font-stretch:100%;font-weight:800;font-size:42px;line-height:.9;display:block}
+.price-badge span{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:1000px){.mat-wrap{display:none}.hero .chev{opacity:.35;width:100vw}}
+
+/* Ticker */
+.ticker{background:var(--accent);color:var(--night);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:5}
+.ticker .t{display:inline-flex;gap:46px;animation:tick 30s linear infinite;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.ticker .t span{display:inline-flex;align-items:center;gap:46px}
+.ticker .t span::after{content:"";width:16px;height:16px;background:var(--night);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+.label{display:inline-flex;gap:10px;align-items:center;color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.label::before{content:"";width:34px;height:2px;background:var(--accent)}
+h2.disp{font-size:clamp(42px,5.6vw,88px)}
+
+/* Category blocks */
+.cats{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:330px 330px;gap:16px;margin-top:60px}
+.cb{position:relative;border-radius:28px;overflow:hidden;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;transition:.3s;isolation:isolate}
+.cb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:.5s}
+.cb::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(20,0,26,.92));z-index:-1}
+.cb:hover img{transform:scale(1.06)}
+.cb h3{font-size:clamp(34px,3.6vw,56px)}
+.cb p{color:#dccde1;margin-top:8px}
+.cb .go{position:absolute;top:26px;right:26px;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--night);display:grid;place-items:center;font-size:24px;transition:.3s}
+.cb:hover .go{background:var(--accent);transform:rotate(-45deg)}
+.cb.tall{grid-row:span 2}
+.cb.cyan{background:var(--accent);color:var(--night)}
+.cb.cyan::before{display:none}
+.cb.cyan p{color:var(--plum)}
+.cb.cyan .go{background:var(--night);color:#fff}
+.cb.cyan .huge{font-family:Archivo;font-stretch:100%;font-weight:800;font-size:130px;line-height:.8;letter-spacing:-.04em}
+@media(max-width:1000px){.cats{grid-template-columns:1fr;grid-template-rows:none}.cb{min-height:300px}.cb.tall{grid-row:auto;min-height:420px}}
+
+/* Luvia feature */
+.feature{background:var(--cream);color:var(--ink);border-radius:48px 48px 0 0;position:relative}
+.feature .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.feature .label{color:var(--plum)}
+.feature .label::before{background:var(--plum)}
+.feature h2{color:var(--plum)}
+.feature p.lead{font-size:20px;margin:26px 0 34px;color:#4a3c50;max-width:520px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--plum);margin-bottom:36px}
+.specs div{padding:20px 14px 0 0}
+.specs b{display:block;font-family:Archivo;font-stretch:100%;font-weight:800;font-size:36px;color:var(--plum);line-height:1}
+.specs span{font-size:14px;color:#6b5c71}
+.feature .big-btn{background:var(--plum);color:#fff}
+.feature .big-btn:hover{background:var(--night)}
+.feature .img{border-radius:36px;overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(63,5,65,.3)}
+.feature .img .stamp{position:absolute;top:24px;left:24px;background:var(--accent);color:var(--night);font-weight:800;padding:8px 16px;border-radius:999px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:1000px){.feature .grid{grid-template-columns:1fr}}
+
+/* Products */
+.products{background:var(--cream);color:var(--ink);padding-top:0}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:20px;flex-wrap:wrap}
+.ph h2{color:var(--plum)}
+.ph a{font-weight:700;border-bottom:2px solid var(--plum);color:var(--plum);padding-bottom:2px}
+.prow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:#fff;border-radius:26px;padding:14px;transition:.3s;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(63,5,65,.15)}
+.pc .im{border-radius:18px;overflow:hidden;aspect-ratio:1;position:relative;background:#f3eef4}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .tg{position:absolute;top:12px;left:12px;background:var(--night);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.pc .tg.s{background:#ff3d7f}
+.pc .b{padding:16px 8px 6px;display:flex;flex-direction:column;flex:1}
+.pc small{color:#8a7a90;font-weight:600;text-transform:uppercase;font-size:11.5px;letter-spacing:.1em}
+.pc h3{font-family:Archivo;font-stretch:100%;font-weight:800;font-size:20px;line-height:1.1;margin:6px 0 16px;color:var(--ink)}
+.pc .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.pc .pr{font-family:Archivo;font-stretch:100%;font-weight:800;font-size:26px;color:var(--plum)}
+.pc .pr s{font-size:15px;color:#a99bb0;font-weight:500;margin-right:6px}
+.pc .pr i{font-style:normal;font-size:12px;font-weight:600;color:#8a7a90;display:block;line-height:1}
+.pc .add{width:48px;height:48px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:22px;transition:.2s}
+.pc:hover .add{background:var(--accent);color:var(--night)}
+@media(max-width:1000px){.prow{grid-template-columns:1fr 1fr}}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
+.stat{padding:50px 30px;border-right:1px solid rgba(255,255,255,.15)}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:clamp(46px,5vw,84px);color:var(--accent)}
+.stat span{color:var(--muted);font-size:15px}
+@media(max-width:1000px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}}
+
+/* Brands */
+.brandwall{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:50px;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:clamp(28px,3.4vw,52px);line-height:1;color:rgba(255,255,255,.22)}
+.brandwall a{transition:.2s}
+.brandwall a:hover{color:#fff}
+.brandwall a:nth-child(3n+2):hover{color:var(--accent)}
+.brandwall a:nth-child(3n):hover{color:var(--violet)}
+
+/* Showroom */
+.store{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:36px;overflow:hidden;background:var(--plum)}
+.store .tx{padding:64px}
+.store h2{font-size:clamp(44px,5vw,80px)}
+.store .info{display:grid;gap:18px;margin:34px 0 40px}
+.store .info div{display:flex;gap:16px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:18px}
+.store .info small{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px;width:90px;flex:none;padding-top:3px}
+.store .info b{font-size:19px;font-weight:600}
+.store .im{background:url("assets/andromeda.jpeg") center/cover;min-height:460px}
+@media(max-width:1000px){.store{grid-template-columns:1fr}.store .tx{padding:36px}}
+
+/* CTA band */
+.cta{background:var(--accent);color:var(--night);text-align:center;padding:110px 0;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(54px,9vw,150px)}
+.cta p{font-size:20px;margin:20px auto 36px;max-width:560px;font-weight:500}
+.cta form{display:flex;max-width:560px;margin:0 auto;background:var(--night);border-radius:999px;padding:6px}
+.cta input{flex:1;background:transparent;border:0;color:#fff;padding:16px 24px;font:inherit;font-size:17px;outline:0;min-width:0}
+.cta input::placeholder{color:#a08da8}
+.cta button{background:#fff;color:var(--night);border:0;border-radius:999px;padding:0 30px;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:15px;cursor:pointer}
+
+footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
+footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:40px}
+footer .cols{display:flex;gap:70px;flex-wrap:wrap}
+footer h4{color:#fff;font-family:Archivo;text-transform:uppercase;font-size:14px;letter-spacing:.1em;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:var(--accent)}
+footer .bot{display:flex;justify-content:space-between;padding-top:24px;flex-wrap:wrap;gap:10px}
+footer .huge{font-size:clamp(60px,15vw,250px);color:rgba(255,255,255,.04);margin-top:30px;white-space:nowrap;overflow:hidden}
+.note{position:fixed;bottom:16px;left:16px;background:#fff;color:#111;font-size:12px;padding:8px 14px;border-radius:999px;z-index:50;opacity:.9}
+@media(max-width:700px){.wrap{padding:0 18px}section{padding:80px 0}.hero h1{font-size:40px}.prow{grid-template-columns:1fr}.big-btn{padding:18px 24px;font-size:15px}.store .info div{flex-direction:column;gap:4px}}
+</style>
+<style>.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;gap:4px;align-items:center;background:#1a0420;border:1px solid #5b1268;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 13px Poppins,Manrope,Inter,system-ui,sans-serif;max-width:calc(100vw - 24px);overflow-x:auto;white-space:nowrap}.switch a{color:#e6d4ea;padding:8px 14px;border-radius:999px;text-decoration:none}.switch a:hover{background:#3f0541;color:#fff}.switch a.on{background:#fff;color:#3f0541}.switch span{color:#a58aad;font-weight:500;font-size:11.5px;padding:0 12px}@media(max-width:800px){.switch span{display:none}}</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#"><img src="assets/logo-white.png" alt="Express Mattress"></a>
+  <nav><a href="#">Mattresses</a><a href="#">Beds &amp; Frames</a><a href="#">Pillows</a><a href="#">Brands</a><a href="#" style="color:var(--accent)">Offers</a></nav>
+  <div class="hright"><a class="pill" href="#">🔍 Search</a><a class="pill solid" href="#">Basket · 2</a></div>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <svg class="chev" viewBox="0 0 300 400" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b76cff"/><stop offset=".55" stop-color="#7a2a8c"/><stop offset="1" stop-color="#2a0640"/></linearGradient></defs><path d="M0 0h110l170 200-170 200H0l170-200z" fill="url(#g)"/></svg>
+  <div class="mat-wrap">
+    <div class="hero-mat"><img src="assets/luvia.png" alt="Luvia Relax mattress"></div>
+    <div class="price-badge"><div><span>From</span><b>£375</b><span>Free delivery</span></div></div>
+  </div>
+  <div class="wrap"><div class="txt">
+    <h1 class="disp">Your next<br><span class="o">mattress.</span><br><span class="c">Now.</span></h1>
+    <div class="hero-row">
+      <p>Big-name brands. Small-shop service. Free rapid delivery straight to your bedroom, and up to 30% off right now.</p>
+      <div class="btns"><a class="big-btn" href="#">Shop mattresses →</a><a class="big-btn out" href="#">See the offers</a></div>
+    </div>
+  </div></div>
+</section>
+
+<div class="ticker"><div class="t disp">
+  <span>Free rapid delivery</span><span>Up to 30% off top brands</span><span>Pay in 3 with Klarna</span><span>Tarleton showroom open Mon–Sat</span><span>7-day money back</span>
+  <span>Free rapid delivery</span><span>Up to 30% off top brands</span><span>Pay in 3 with Klarna</span><span>Tarleton showroom open Mon–Sat</span><span>7-day money back</span>
+</div></div>
+
+<section><div class="wrap">
+  <div class="label">Shop the range</div>
+  <h2 class="disp">Sleep, <span style="color:var(--accent)">sorted.</span></h2>
+  <div class="cats">
+    <a class="cb tall" href="#"><img src="assets/nectar-hybrid.webp" alt=""><span class="go">→</span><h3 class="disp" style="font-size:clamp(34px,3.6vw,50px)">Mattresses</h3><p>Memory foam, pocket sprung, hybrid. Every size, every feel.</p></a>
+    <a class="cb" href="#"><img src="assets/capricorn-frame.png" alt="" style="object-fit:contain;background:#ece4ee"><span class="go">→</span><h3 class="disp">Frames</h3><p>Wood, metal &amp; upholstered</p></a>
+    <a class="cb" href="#"><img src="assets/hs-pillow.webp" alt=""><span class="go">→</span><h3 class="disp">Pillows</h3><p>Cooling to feather &amp; down</p></a>
+    <a class="cb cyan" href="#" style="grid-column:span 2"><span class="go">→</span><div class="huge">-30%</div><h3 class="disp" style="font-size:40px;margin-top:10px">Huge brand savings</h3><p>Sealy, Relyon, Silentnight, Nectar &amp; more</p></a>
+  </div>
+</div></section>
+
+<section class="feature"><div class="wrap grid">
+  <div>
+    <div class="label">Our own range</div>
+    <h2 class="disp">Meet<br>Luvia.</h2>
+    <p class="lead">Designed by us, built for deep, uninterrupted sleep. A plush pillow top over individually pocketed springs, finished in our signature charcoal &amp; violet.</p>
+    <div class="specs"><div><b>£375</b><span>From, any size</span></div><div><b>Free</b><span>Rapid delivery</span></div><div><b>7</b><span>Day money back</span></div></div>
+    <a class="big-btn" href="#">Discover Luvia →</a>
+  </div>
+  <div class="img"><span class="stamp">Exclusive</span><img src="assets/luvia.png" alt="Luvia Relax mattress"></div>
+</div></section>
+
+<section class="products"><div class="wrap">
+  <div class="ph"><h2 class="disp" style="font-size:clamp(44px,6vw,90px)">Best sellers</h2><a href="#">Shop all mattresses →</a></div>
+  <div class="prow">
+    <a class="pc" href="#"><div class="im"><img src="assets/nectar-memory.webp" alt=""></div><div class="b"><small>Nectar</small><h3>Memory Foam Mattress</h3><div class="ft"><div class="pr"><i>From</i>£349</div><span class="add">+</span></div></div></a>
+    <a class="pc" href="#"><div class="im"><span class="tg">Top pick</span><img src="assets/shakespeare-merino.jpg" alt=""></div><div class="b"><small>Shakespeare</small><h3>Natural Merino 1500</h3><div class="ft"><div class="pr"><i>From</i>£458</div><span class="add">+</span></div></div></a>
+    <a class="pc" href="#"><div class="im"><img src="assets/breasley-uno.webp" alt=""></div><div class="b"><small>Breasley</small><h3>Uno Comfort Pocket Memory 2000</h3><div class="ft"><div class="pr"><i>From</i>£306</div><span class="add">+</span></div></div></a>
+    <a class="pc" href="#"><div class="im"><span class="tg s">Sale</span><img src="assets/andromeda.jpeg" alt=""></div><div class="b"><small>Bedsteads</small><h3>Andromeda Bedstead</h3><div class="ft"><div class="pr"><i>&nbsp;</i><s>£279</s>£249</div><span class="add">+</span></div></div></a>
+  </div>
+</div></section>
+
+<section style="padding-bottom:60px"><div class="wrap">
+  <div class="stats">
+    <div class="stat"><b class="disp">Free</b><span>Rapid delivery on top brands</span></div>
+    <div class="stat"><b class="disp">30%</b><span>Off premium names, right now</span></div>
+    <div class="stat"><b class="disp">3×</b><span>Interest-free payments with Klarna</span></div>
+    <div class="stat"><b class="disp">7</b><span>Days to change your mind</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:60px"><div class="wrap">
+  <div class="label">Authorised stockists</div>
+  <h2 class="disp">The names<br>you trust.</h2>
+  <div class="brandwall"><a href="#">Sealy</a><a href="#">Silentnight</a><a href="#">Relyon</a><a href="#">Nectar</a><a href="#">Breasley</a><a href="#">Dunlopillo</a><a href="#">MLILY</a><a href="#">Dormeo</a><a href="#">Shakespeare</a><a href="#">Harrison Spinks</a><a href="#">Baker &amp; Wells</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="store">
+    <div class="tx">
+      <div class="label">Try before you buy</div>
+      <h2 class="disp">Come lie<br>down.</h2>
+      <div class="info">
+        <div><small>Where</small><b>Blackgate Lane Retail Park, Tarleton PR4 6NP</b></div>
+        <div><small>When</small><b>Mon–Sat · 9:30am – 4:30pm</b></div>
+        <div><small>Call</small><b>01772 755 152</b></div>
+      </div>
+      <a class="big-btn" href="#">Get directions →</a>
+    </div>
+    <div class="im"></div>
+  </div>
+</div></section>
+
+<div class="cta">
+  <h2 class="disp">Join the sleep<br>revolution.</h2>
+  <p>First dibs on flash sales, new arrivals and sleep tips. No spam, just better sleep.</p>
+  <form onsubmit="return false"><input placeholder="Your email address"><button>Sign me up</button></form>
+</div>
+
+<footer><div class="wrap">
+  <div class="top">
+    <div><a class="logo" href="#" style="display:block;margin-bottom:16px"><img src="assets/logo-white.png" alt="Express Mattress"></a><p>Support Mon–Sat 9:30–4:30 · 01772 755 152</p></div>
+    <div class="cols">
+      <div><h4>Shop</h4><ul><li><a href="#">Mattresses</a></li><li><a href="#">Frames</a></li><li><a href="#">Pillows</a></li><li><a href="#">Offers</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Contact</a></li><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Terms</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Showroom</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></div>
+    </div>
+  </div>
+  <div class="bot"><span>© 2026 Express Mattress Ltd</span><span>Klarna · PayPal · Visa · Mastercard</span></div>
+  <div class="huge disp">Express Mattress</div>
+</div></footer>
+
+<nav class="switch" aria-label="Concept options"><a href="index.html">All concepts</a><a href="option-1-refined.html" data-o="1">Option 1 · Refined</a><a href="option-2-bold.html" class="on" data-o="2">Option 2 · Bold</a><a href="option-3-sleep-match.html" data-o="3">Option 3 · Sleep Match</a><span>Concept by SoftSell Digital · not the live site</span></nav>
+</body>
+</html>
