@@ -234,6 +234,74 @@ html,body{overflow-x:clip}
 .note{position:fixed;bottom:16px;left:16px;background:#111;color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;z-index:50;opacity:.85}
 </style>
 <style>.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;gap:4px;align-items:center;background:#1a0420;border:1px solid #5b1268;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 13px Poppins,Manrope,Inter,system-ui,sans-serif;max-width:calc(100vw - 24px);overflow-x:auto;white-space:nowrap}.switch a{color:#e6d4ea;padding:8px 14px;border-radius:999px;text-decoration:none}.switch a:hover{background:#3f0541;color:#fff}.switch a.on{background:#fff;color:#3f0541}.switch span{color:#a58aad;font-weight:500;font-size:11.5px;padding:0 12px}@media(max-width:800px){.switch span{display:none}}</style>
+<style>/* mobile refinements */
+.news>*{min-width:0}
+@media(max-width:600px){
+body{padding-bottom:64px}
+.strip{font-size:12px}
+header.main{position:relative}
+header.main .wrap{padding:12px 16px;gap:12px}
+.logo img{height:42px}
+.hicons{gap:16px}
+.search input{padding:10px 16px}
+.search button{padding:0 18px}
+.hero .wrap{padding-top:28px;padding-bottom:34px;gap:28px}
+.hero h1{font-size:38px;margin:14px 0 10px}
+.hero p.lead{font-size:16px}
+.btns{gap:10px}
+.btns .btn{flex:1 1 140px;justify-content:center;padding:13px 14px;font-size:14px}
+.hero-pay{flex-wrap:wrap;gap:8px;font-size:12px}
+.hero-card{padding:14px;border-radius:18px}
+.hero-card .tag{top:24px;left:24px}
+.usps .wrap{grid-template-columns:1fr 1fr;gap:14px}
+.usp{flex-direction:column;align-items:flex-start;gap:8px}
+section{padding:44px 0}
+.sec-head{flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:24px}
+.cat-grid{grid-template-columns:1fr 1fr;gap:12px}
+.cat .im{aspect-ratio:1.1}
+.cat .tx{padding:12px;border-top-width:3px}
+.cat .tx div span{display:none}
+.cat h3{font-size:15px}
+.cat .arrow{width:28px;height:28px;font-size:13px}
+.sizes{gap:8px;margin-top:18px}
+.size{min-width:calc(33.33% - 6px);padding:10px 4px}
+.size b{font-size:13px}
+.size span{font-size:11.5px}
+.promo-a{background:linear-gradient(150deg,var(--cyan),var(--cyan-dk));border:0;padding:26px;min-height:0}
+.promo-a .pct{position:static;transform:none;order:-1;display:flex;align-items:baseline;gap:6px;color:var(--plum-dk);text-align:left;margin-bottom:8px}
+.promo-a .pct big{font-size:64px}
+.promo-a .pct small{display:inline;font-size:15px}
+.promo-a h3{font-size:30px;max-width:none}
+.promo-a p{max-width:none;color:var(--plum-dk)}
+.promo-b{min-height:230px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.tab{white-space:nowrap}
+.p-grid{grid-template-columns:1fr 1fr;gap:12px}
+.card .bd{padding:12px}
+.card .brand{font-size:10.5px}
+.card h3{font-size:14px;line-height:1.3}
+.card .chips,.stars span{display:none}
+.card .foot{flex-direction:column;align-items:stretch;gap:8px}
+.card .flag{top:8px;left:8px;font-size:11px}
+.add{width:100%;padding:9px 10px;font-size:12.5px}
+.price{font-size:17px}
+.reviews,.blog{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.rev,.post{flex:0 0 82%;scroll-snap-align:start}
+.score big{font-size:36px}
+.showroom .tx{padding:26px}
+.showroom h2{font-size:26px}
+.showroom .map{min-height:200px}
+.news{padding:26px;gap:18px}
+.news h2{font-size:22px}
+.news button{padding:0 16px}
+footer{margin-top:44px}
+footer .top{grid-template-columns:1fr 1fr;gap:28px;padding-top:40px}
+footer .top>div:first-child{grid-column:1/-1}
+footer .bot{flex-direction:column}
+}
+</style>
+<style>.switch i{font-style:normal}@media(max-width:600px){.switch{font-size:12px;padding:4px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.switch a{padding:7px 11px}.switch i{display:none}}</style>
 </head>
 <body>
 
@@ -393,7 +461,7 @@ html,body{overflow-x:clip}
   <div class="wrap bot"><span>© 2026 Express Mattress Ltd</span><span>Klarna · PayPal · Visa · Mastercard</span></div>
 </footer>
 
-<nav class="switch" aria-label="Concept options"><a href="index.html">All concepts</a><a href="option-1-refined.html" class="on" data-o="1">Option 1 · Refined</a><a href="option-2-bold.html" data-o="2">Option 2 · Bold</a><a href="option-3-sleep-match.html" data-o="3">Option 3 · Sleep Match</a><span>Concept by SoftSell Digital · not the live site</span></nav>
+<nav class="switch" aria-label="Concept options"><a href="index.html">All<i> concepts</i></a><a href="option-1-refined.html" class="on" data-o="1"><i>Option </i>1 · Refined</a><a href="option-2-bold.html" data-o="2"><i>Option </i>2 · Bold</a><a href="option-3-sleep-match.html" data-o="3"><i>Option </i>3 · Sleep Match</a><span>Concept by SoftSell Digital · not the live site</span></nav>
 <script>
 (function(){
   const view=document.getElementById('carView'),car=document.getElementById('brandCar'),dots=document.getElementById('carDots');

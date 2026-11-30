@@ -175,13 +175,86 @@ footer .huge{font-size:clamp(60px,15vw,250px);color:rgba(255,255,255,.04);margin
 @media(max-width:700px){.wrap{padding:0 18px}section{padding:80px 0}.hero h1{font-size:40px}.prow{grid-template-columns:1fr}.big-btn{padding:18px 24px;font-size:15px}.store .info div{flex-direction:column;gap:4px}}
 </style>
 <style>.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;gap:4px;align-items:center;background:#1a0420;border:1px solid #5b1268;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 13px Poppins,Manrope,Inter,system-ui,sans-serif;max-width:calc(100vw - 24px);overflow-x:auto;white-space:nowrap}.switch a{color:#e6d4ea;padding:8px 14px;border-radius:999px;text-decoration:none}.switch a:hover{background:#3f0541;color:#fff}.switch a.on{background:#fff;color:#3f0541}.switch span{color:#a58aad;font-weight:500;font-size:11.5px;padding:0 12px}@media(max-width:800px){.switch span{display:none}}</style>
+<style>/* mobile refinements */
+.pill.menu{display:none}
+.pill,.big-btn,.ticker .t span{white-space:nowrap}
+@media(max-width:1000px){
+.pill.menu{display:flex}
+header .wrap{height:78px}
+.hero{flex-direction:column;align-items:stretch;min-height:0}
+.hero .wrap{order:1;padding-top:118px;padding-bottom:40px}
+.mat-wrap{display:block;order:2;position:relative;right:auto;top:auto;transform:rotate(-2.5deg);width:auto;max-width:460px;margin:0 28px 70px auto}
+.price-badge{left:-18px;top:-34px;width:108px;height:108px}
+.price-badge b{font-size:30px}
+.price-badge span{font-size:10px}
+}
+@media(max-width:700px){
+body{padding-bottom:60px}
+.logo{width:140px}
+.pill{padding:9px 14px;font-size:13px}
+.hright{gap:8px}
+.pill.menu{font-size:0;padding:0;width:40px;height:40px;justify-content:center}
+.pill.menu::before{content:"☰";font-size:17px}
+.big-btn{font-size:14px!important;padding:16px 14px!important}
+.hero .wrap{padding-top:104px}
+.hero h1{font-size:46px}
+.hero-row{margin-top:24px;gap:24px}
+.hero-row p{font-size:17px}
+.hero-row .btns{gap:10px}
+.big-btn{flex:1 1 150px;justify-content:center;padding:16px 18px;font-size:15px}
+.mat-wrap{margin:0 18px 56px 40px}
+.ticker{padding:13px 0}
+.ticker .t{font-size:16px;gap:30px}
+.ticker .t span{gap:30px}
+.label{font-size:12px;margin-bottom:14px}
+h2.disp{font-size:40px}
+.cats{margin-top:32px;gap:12px}
+.cb{min-height:220px;padding:22px;border-radius:22px}
+.cb.tall{min-height:300px}
+.cb h3{font-size:32px}
+.cb .go{width:44px;height:44px;top:18px;right:18px;font-size:20px}
+.cb.cyan{grid-column:auto!important}
+.cb.cyan .huge{font-size:84px}
+.cb.cyan h3{font-size:26px!important}
+.feature{border-radius:30px 30px 0 0}
+.feature .grid{gap:40px}
+.feature p.lead{font-size:17px;margin:18px 0 24px}
+.specs b{font-size:28px}
+.specs span{font-size:12.5px}
+.ph{margin-bottom:24px}
+.prow{grid-template-columns:1fr 1fr;gap:12px}
+.pc{padding:10px;border-radius:20px}
+.pc .im{border-radius:14px}
+.pc .b{padding:12px 4px 4px}
+.pc h3{font-size:15px;margin:4px 0 12px}
+.pc small{font-size:10.5px}
+.pc .pr{font-size:20px}
+.pc .add{width:38px;height:38px;font-size:18px}
+.stat{padding:28px 16px}
+.stat span{font-size:13.5px}
+.brandwall{gap:10px 22px;font-size:26px;margin-top:28px}
+.store{border-radius:26px}
+.store .tx{padding:28px}
+.store .info{margin:24px 0 28px}
+.store .info b{font-size:16px}
+.store .im{min-height:240px}
+.cta{padding:70px 0}
+.cta h2{font-size:44px}
+.cta p{font-size:16px;padding:0 18px}
+.cta form{margin:0 18px}
+.cta input{padding:14px 16px;font-size:15px}
+.cta button{padding:0 18px;font-size:13px}
+footer .cols{gap:36px}
+}
+</style>
+<style>.switch i{font-style:normal}@media(max-width:600px){.switch{font-size:12px;padding:4px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.switch a{padding:7px 11px}.switch i{display:none}}</style>
 </head>
 <body>
 
 <header><div class="wrap">
   <a class="logo" href="#"><img src="assets/logo-white.png" alt="Express Mattress"></a>
   <nav><a href="#">Mattresses</a><a href="#">Beds &amp; Frames</a><a href="#">Pillows</a><a href="#">Brands</a><a href="#" style="color:var(--accent)">Offers</a></nav>
-  <div class="hright"><a class="pill" href="#">🔍 Search</a><a class="pill solid" href="#">Basket · 2</a></div>
+  <div class="hright"><a class="pill" href="#">🔍 Search</a><a class="pill menu" href="#" aria-label="Menu">☰ Menu</a><a class="pill solid" href="#">Basket · 2</a></div>
 </div></header>
 
 <section class="hero" style="padding:0">
@@ -286,6 +359,6 @@ footer .huge{font-size:clamp(60px,15vw,250px);color:rgba(255,255,255,.04);margin
   <div class="huge disp">Express Mattress</div>
 </div></footer>
 
-<nav class="switch" aria-label="Concept options"><a href="index.html">All concepts</a><a href="option-1-refined.html" data-o="1">Option 1 · Refined</a><a href="option-2-bold.html" class="on" data-o="2">Option 2 · Bold</a><a href="option-3-sleep-match.html" data-o="3">Option 3 · Sleep Match</a><span>Concept by SoftSell Digital · not the live site</span></nav>
+<nav class="switch" aria-label="Concept options"><a href="index.html">All<i> concepts</i></a><a href="option-1-refined.html" data-o="1"><i>Option </i>1 · Refined</a><a href="option-2-bold.html" class="on" data-o="2"><i>Option </i>2 · Bold</a><a href="option-3-sleep-match.html" data-o="3"><i>Option </i>3 · Sleep Match</a><span>Concept by SoftSell Digital · not the live site</span></nav>
 </body>
 </html>
