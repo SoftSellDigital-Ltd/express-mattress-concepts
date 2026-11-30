@@ -281,7 +281,36 @@ footer .top{grid-template-columns:1fr 1fr;gap:28px}
 footer .top>div:first-child{grid-column:1/-1}
 }
 </style>
-<style>.switch i{font-style:normal}@media(max-width:600px){.switch{font-size:12px;padding:4px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.switch a{padding:7px 11px}.switch i{display:none}}</style>
+<style>.switch i{font-style:normal}@media(max-width:600px){.switch{font-size:12px;padding:4px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.switch a{padding:7px 11px}.switch i{display:none}}
+/* premium refinements */
+.serif{font-weight:500}
+.hero::before{opacity:.28}.hero::after{opacity:.2}
+.kicker{display:block}
+.hero .kicker{margin-bottom:18px}
+.assure div{font-weight:500}
+.assure b{width:22px;height:22px;background:none!important;border:1.5px solid var(--violet);position:relative}
+.assure b::after{content:"";position:absolute;left:6px;top:3px;width:6px;height:10px;border:solid var(--violet);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.matcher::after{opacity:.35}
+.opt{border-radius:10px;padding:12px 8px;line-height:1.25}
+.opt b{display:block;font-weight:600;font-size:14.5px}
+.opt small{display:block;font-size:11.5px;font-weight:500;opacity:.68;margin-top:3px}
+.opt.on{box-shadow:none;border-color:#fff}
+.opts[data-q="hot"] .opt,.opts[data-q="share"] .opt{font-weight:600;padding:13px 8px}
+.q label.t{color:#e9cfe0;letter-spacing:.1em;font-size:12px}
+.ritem{border-radius:12px}
+.why span{font-weight:600}
+.sl.s1{background:#efe6fb}.sl.s2{background:#fbe8f0}.sl.s3{background:#fbede5}
+.showroom3{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.showroom3 .im{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.showroom3 .im img{width:100%;height:100%;object-fit:cover}
+.showroom3 h2{font-size:clamp(34px,4vw,52px);line-height:1.06}
+.showroom3 p{font-size:17px;margin:16px 0 24px;max-width:460px}
+.showroom3 dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;border-top:1px solid var(--line);padding-top:20px;margin-bottom:28px}
+.showroom3 dt{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);padding-top:3px}
+.showroom3 dd{color:var(--ink);font-weight:600}
+@media(max-width:900px){.showroom3{grid-template-columns:1fr;gap:28px}}
+@media(max-width:600px){.opt small{font-size:10.5px}.opts[data-q="pos"] .opt small{display:none}.opt b{font-size:13px}.hero .kicker{margin-bottom:10px}}
+</style>
 </head>
 <body>
 
@@ -296,13 +325,13 @@ footer .top>div:first-child{grid-column:1/-1}
 
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <div class="moon"><span>☾</span>Matched in 30 seconds. No sales pitch.</div>
+    <span class="kicker">The Express Mattress sleep match</span>
     <h1 class="serif">Tell us how you sleep. <em>We'll find your mattress.</em></h1>
-    <p class="lead">Hundreds of mattresses from top brands, narrowed to the few that suit you. Answer four quick questions and watch your matches update live.</p>
+    <p class="lead">We stock the UK's leading mattress brands. Answer four quick questions and we'll narrow them down to the three that suit the way you sleep.</p>
     <div class="assure">
-      <div><b>✓</b>Free rapid delivery on top brands</div>
-      <div><b>✓</b>Spread the cost with Klarna</div>
-      <div><b>✓</b>7-day money back promise</div>
+      <div><b></b>Free rapid delivery on top brands</div>
+      <div><b></b>Spread the cost with Klarna</div>
+      <div><b></b>7-day money back promise</div>
     </div>
     <a class="skip" href="#">Rather browse everything? Shop all mattresses →</a>
   </div>
@@ -313,24 +342,29 @@ footer .top>div:first-child{grid-column:1/-1}
 
     <div class="q"><label class="t">1 · How do you mostly sleep?</label>
       <div class="opts" data-q="pos">
-        <button class="opt" id="pos-side" data-v="side"><span class="e">🌙</span>Side</button>
-        <button class="opt" id="pos-back" data-v="back"><span class="e">🛌</span>Back</button>
-        <button class="opt" id="pos-front" data-v="front"><span class="e">😴</span>Front</button>
-        <button class="opt" id="pos-mix" data-v="mix"><span class="e">🔄</span>All over</button>
+        <button class="opt" id="pos-side" data-v="side"><b>Side</b><small>On my side</small></button>
+        <button class="opt" id="pos-back" data-v="back"><b>Back</b><small>Face up</small></button>
+        <button class="opt" id="pos-front" data-v="front"><b>Front</b><small>Face down</small></button>
+        <button class="opt" id="pos-mix" data-v="mix"><b>All over</b><small>I move about</small></button>
       </div></div>
     <div class="q"><label class="t">2 · Do you sleep hot?</label>
       <div class="opts three" data-q="hot">
-        <button class="opt" id="hot-yes" data-v="yes">🔥 Always</button>
+        <button class="opt" id="hot-yes" data-v="yes">Always</button>
         <button class="opt" id="hot-some" data-v="some">Sometimes</button>
-        <button class="opt" id="hot-no" data-v="no">❄️ Rarely</button>
+        <button class="opt" id="hot-no" data-v="no">Rarely</button>
       </div></div>
     <div class="q"><label class="t">3 · Sharing the bed?</label>
       <div class="opts two" data-q="share">
         <button class="opt" id="share-solo" data-v="solo">Just me</button>
         <button class="opt" id="share-partner" data-v="partner">With a partner</button>
       </div></div>
-    <div class="q"><label class="t">4 · Budget <small>double size</small></label>
-      <div class="range"><input type="range" id="budget" min="200" max="1700" step="25" value="600" aria-label="Budget"><output id="bout">£600</output></div></div>
+    <div class="q"><label class="t">4 · Preferred size</label>
+      <div class="opts" data-q="size">
+        <button class="opt" id="size-single" data-v="single"><b>Single</b><small>3'0"</small></button>
+        <button class="opt" id="size-double" data-v="double"><b>Double</b><small>4'6"</small></button>
+        <button class="opt" id="size-king" data-v="king"><b>King</b><small>5'0"</small></button>
+        <button class="opt" id="size-superking" data-v="superking"><b>Super King</b><small>6'0"</small></button>
+      </div></div>
 
     <div class="results" aria-live="polite">
       <div class="rh"><b>Your top matches</b><span id="count"></span></div>
@@ -367,8 +401,19 @@ footer .top>div:first-child{grid-column:1/-1}
       <div class="st"><div class="n">1</div><h4>Match</h4><p>Use the sleep match or pop into our Tarleton showroom to try them out.</p></div>
       <div class="st"><div class="n">2</div><h4>Order</h4><p>Pay now, or spread it with Klarna or PayPal. Secure checkout.</p></div>
       <div class="st"><div class="n">3</div><h4>Delivered free</h4><p>Rapid, free delivery on top brands to the UK mainland.</p></div>
-      <div class="st"><div class="n">☾</div><h4>Sleep better</h4><p>Not right? You have 7 days to get your money back.</p></div>
+      <div class="st"><div class="n">4</div><h4>Sleep better</h4><p>Not right? You have 7 days to get your money back.</p></div>
     </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap showroom3">
+  <div class="im"><img src="assets/andromeda.jpeg" alt="A made bed in a bedroom"></div>
+  <div>
+    <span class="kicker">Our showroom</span>
+    <h2 class="serif">Rather <em>try before you buy?</em></h2>
+    <p>Bring your matches to our Tarleton showroom and lie on them yourself. We'll help you compare feel, support and price.</p>
+    <dl><dt>Where</dt><dd>Blackgate Lane Retail Park, Tarleton PR4 6NP</dd><dt>Open</dt><dd>Mon–Sat, 9:30am – 4:30pm</dd><dt>Call</dt><dd>01772 755 152</dd></dl>
+    <a class="btn" href="#">Get directions →</a>
   </div>
 </div></section>
 
@@ -428,7 +473,8 @@ const P=[
 ];
 const ideal={side:2,back:3.5,front:4.5,mix:3};
 const posWord={side:'side',back:'back',front:'front',mix:'combination'};
-const state={pos:null,hot:null,share:null,budget:600};
+const state={pos:null,hot:null,share:null,size:null};
+const sizeName={single:'Single',double:'Double',king:'King',superking:'Super King'};
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -440,18 +486,16 @@ function score(x){
   if(state.pos){const d=Math.abs(ideal[state.pos]-x.f);s-=d*16;if(d<=1)why.push(`Right feel for ${posWord[state.pos]} sleepers`);}
   if(state.hot){const w=state.hot==='yes'?12:state.hot==='some'?5:0;s-=(3-x.cool)*w;if(state.hot!=='no'&&x.cool>=2)why.push('Sleeps cool');}
   if(state.share==='partner'){s-=(3-x.iso)*7;if(x.iso===3)why.push('Less partner disturbance');}
-  if(x.p<=state.budget*0.7)why.push('Well under budget');
   if(!why.length)why.push(x.tag);
   return {...x,s:Math.max(52,Math.min(99,Math.round(s))),why:why.slice(0,3)};
 }
 function render(){
   const answered=['pos','hot','share'].filter(k=>state[k]).length;
-  $('prog').style.width=((answered+(state.budgetTouched?1:0))/4*100)+'%';
+  $('prog').style.width=((answered+(state.size?1:0))/4*100)+'%';
   document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',state[g.dataset.q]===b.dataset.v)));
-  $('budget').value=state.budget;$('bout').textContent='£'+state.budget;
   const all=P.map(score);
-  const list=all.filter(x=>x.p<=state.budget).sort((a,b)=>b.s-a.s).slice(0,3);
-  $('count').textContent=list.length?`${list.length} of ${P.length} fit your budget`:'';
+  const list=all.sort((a,b)=>b.s-a.s).slice(0,3);
+  $('count').textContent=state.size?`Shown in ${sizeName[state.size]}`:`Top 3 of ${P.length}`;
   $('rlist').innerHTML=list.length?list.map((x,i)=>`
     <a class="ritem ${i===0&&answered?'top':''}" href="#">
       <img src="assets/${x.img}" alt="">
@@ -459,7 +503,7 @@ function render(){
         <div class="why">${x.why.map(w=>`<span>${w}</span>`).join('')}</div>
         ${answered?`<div class="mbar"><i style="width:${x.s}%"></i></div>`:''}</div>
       <div class="p"><i>from</i>£${x.p.toLocaleString()}${answered?`<em>${x.s}% match</em>`:''}</div>
-    </a>`).join(''):'<div class="empty">Nothing under this budget yet. Nudge the slider up to see more.</div>';
+    </a>`).join(''):'';
   // comfort scale follows the answers
   const f=state.pos?ideal[state.pos]:3;
   $('you').style.left=(10+(f-1)/4*80)+'%';
@@ -473,21 +517,20 @@ function setDemo(on,txt){demoOn=on;$('demoTxt').textContent=txt;$('demoChip').cl
 function stopDemo(){if(!demoOn)return;timers.forEach(clearTimeout);timers=[];setDemo(false,'Replay example');}
 function runDemo(){
   timers.forEach(clearTimeout);timers=[];
-  Object.assign(state,{pos:null,hot:null,share:null,budget:600,budgetTouched:false});render();
+  Object.assign(state,{pos:null,hot:null,share:null,size:null});render();
   setDemo(true,'Showing an example');
-  const steps=[()=>state.pos='side',()=>state.hot='some',()=>state.share='partner',()=>{state.budget=500;state.budgetTouched=true},()=>state.budget=450];
+  const steps=[()=>state.pos='side',()=>state.hot='some',()=>state.share='partner',()=>state.size='king'];
   if(reduce){steps.forEach(s=>s());render();setDemo(false,'Example answers · change any');demoOn=true;return;}
   steps.forEach((s,i)=>timers.push(setTimeout(()=>{s();render();},900+i*900)));
   timers.push(setTimeout(()=>setDemo(true,'Example answers · change any'),900+steps.length*900));
 }
-$('demoChip').addEventListener('click',()=>{if(demoOn){stopDemo();Object.assign(state,{pos:null,hot:null,share:null,budget:600,budgetTouched:false});render();}else runDemo();});
+$('demoChip').addEventListener('click',()=>{if(demoOn){stopDemo();Object.assign(state,{pos:null,hot:null,share:null,size:null});render();}else runDemo();});
 
 document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{
   const b=e.target.closest('.opt');if(!b)return;
-  if(demoOn){stopDemo();Object.assign(state,{pos:null,hot:null,share:null,budget:600,budgetTouched:false});}
+  if(demoOn){stopDemo();Object.assign(state,{pos:null,hot:null,share:null,size:null});}
   state[g.dataset.q]=b.dataset.v;render();
 }));
-$('budget').addEventListener('input',e=>{if(demoOn)stopDemo();state.budget=+e.target.value;state.budgetTouched=true;render();});
 
 // sleeper cards pre-fill the matcher
 document.querySelectorAll('.sl').forEach(c=>c.addEventListener('click',()=>{
