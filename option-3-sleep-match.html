@@ -310,6 +310,67 @@ footer .top>div:first-child{grid-column:1/-1}
 .showroom3 dd{color:var(--ink);font-weight:600}
 @media(max-width:900px){.showroom3{grid-template-columns:1fr;gap:28px}}
 @media(max-width:600px){.opt small{font-size:10.5px}.opts[data-q="pos"] .opt small{display:none}.opt b{font-size:13px}.hero .kicker{margin-bottom:10px}}
+
+/* full width + option 2 hero + landscape matcher */
+.wrap{max-width:none;padding:0 clamp(20px,4vw,64px)}
+.ohero{background:var(--plum-dk);color:#fff;overflow:hidden}
+.ogrid{display:grid;grid-template-columns:1fr 1.15fr;min-height:620px}
+.ohero .copy{padding:80px 56px 80px 0;display:flex;flex-direction:column;justify-content:center}
+.ohero .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.ohero h1{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;font-size:clamp(48px,5.6vw,92px);line-height:1;margin:18px 0 22px;color:#fff;text-wrap:balance}
+.ohero h1 span{font-style:italic;font-weight:400;background:linear-gradient(100deg,var(--accent),var(--rose) 70%,var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em}
+.ohero p{font-size:19px;color:#dccde1;max-width:480px}
+.obtns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.obtn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;padding:15px 26px;border-radius:10px;white-space:nowrap;transition:background .2s,color .2s}
+.obtn.solid{background:#fff;color:var(--plum)}
+.obtn.solid:hover{background:var(--accent);color:var(--plum-dk)}
+.obtn.line{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.obtn.line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.trust{display:flex;gap:22px;margin-top:36px;flex-wrap:wrap;font-size:14px;color:#dccde1}
+.trust span{display:flex;gap:8px;align-items:center}
+.trust svg{width:18px;height:18px;color:var(--accent);flex:none}
+.photo{position:relative;margin-right:calc(-1 * clamp(20px,4vw,64px))}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:150px;background:var(--plum-dk);clip-path:polygon(0 0,40% 0,100% 50%,40% 100%,0 100%);z-index:1}
+.photo .tag{position:absolute;right:28px;bottom:28px;z-index:2;background:rgba(22,1,27,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 18px;font-size:13.5px;color:#dccde1}
+.photo .tag b{display:block;color:#fff;font-size:15px}
+.photo .tag s{color:#b9a5bf}
+.photo .tag em{font-style:normal;color:var(--accent);font-weight:700;font-size:16px}
+.match-sec{padding:96px 0}
+.match-head{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;margin-bottom:40px;position:relative;z-index:1}
+.match-head h2{font-size:clamp(38px,4.4vw,66px);line-height:1.04}
+.match-head .lead{font-size:18px;margin:0 0 16px;max-width:520px}
+.match-head .skip{margin-top:0}
+.matcher.landscape{padding:34px 40px;border-radius:28px}
+.mgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:40px;align-items:start}
+.qs{display:grid;gap:0;align-content:start}
+.qs .q{margin:0;display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.qs .q:first-child{padding-top:4px}.qs .q:last-child{border-bottom:0}
+.qs .q label.t{margin:0;line-height:1.4}
+.qs .opts.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1300px){.qs .q{grid-template-columns:1fr;gap:10px}}
+.matcher.landscape .results{margin:0}
+@media(max-width:1200px){.mgrid{grid-template-columns:1fr}}
+@media(max-width:1000px){
+  .ogrid{grid-template-columns:1fr;min-height:0}
+  .ohero .copy{padding:56px 0 40px}
+  .photo{margin:0 calc(-1 * clamp(20px,4vw,64px));height:360px}
+  .photo::before{display:none}
+  .match-head{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:700px){.qs .q{padding:14px 0}.matcher.landscape{padding:20px 18px;border-radius:22px}}
+@media(max-width:600px){
+  .ohero h1{font-size:46px}
+  .ohero p{font-size:17px}
+  .obtn{flex:1 1 150px;justify-content:center;padding:14px 16px;font-size:15px}
+  .trust{gap:10px 18px;font-size:13px}
+  .photo{margin:0 -18px;height:280px}
+  .photo .tag{right:14px;bottom:14px;padding:10px 14px}
+  .match-sec{padding:56px 0}
+  .match-head h2{font-size:34px}
+  .match-head .lead{font-size:16px}
+  .match-head .skip{display:inline-block}
+}
 </style>
 </head>
 <body>
@@ -323,23 +384,37 @@ footer .top>div:first-child{grid-column:1/-1}
   </div>
 </div></header>
 
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="kicker">The Express Mattress sleep match</span>
-    <h1 class="serif">Tell us how you sleep. <em>We'll find your mattress.</em></h1>
-    <p class="lead">We stock the UK's leading mattress brands. Answer four quick questions and we'll narrow them down to the three that suit the way you sleep.</p>
-    <div class="assure">
-      <div><b></b>Free rapid delivery on top brands</div>
-      <div><b></b>Spread the cost with Klarna</div>
-      <div><b></b>7-day money back promise</div>
+<section class="ohero"><div class="wrap ogrid">
+  <div class="copy">
+    <span class="eyebrow">Premium brand stockists</span>
+    <h1>Your next mattress, <span>now.</span></h1>
+    <p>Sealy, Silentnight, Relyon, Nectar and more, delivered free to your door. Or come and try them first at our Tarleton showroom.</p>
+    <div class="obtns"><a class="obtn solid" href="#find">Find my mattress →</a><a class="obtn line" href="#">Shop mattresses</a></div>
+    <div class="trust"><span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Free rapid delivery</span><span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Pay in 3 with Klarna</span><span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>7-day money back</span></div>
+  </div>
+  <div class="photo">
+    <img src="assets/andromeda.jpeg" alt="Andromeda bedstead in a bedroom">
+    <a class="tag" href="#">Pictured<b>Andromeda Bedstead</b><s>£279</s> <em>£249</em></a>
+  </div>
+</div></section>
+
+<section class="hero match-sec" id="find"><div class="wrap">
+  <div class="match-head">
+    <div>
+      <span class="kicker">The Express Mattress sleep match</span>
+      <h2 class="serif">Tell us how you sleep. <em>We'll find your mattress.</em></h2>
     </div>
-    <a class="skip" href="#">Rather browse everything? Shop all mattresses →</a>
+    <div>
+      <p class="lead">We stock the UK's leading mattress brands. Answer four quick questions and we'll narrow them down to the three that suit the way you sleep.</p>
+      <a class="skip" href="#">Rather browse everything? Shop all mattresses →</a>
+    </div>
   </div>
 
-  <div class="matcher" id="matcher">
+  <div class="matcher landscape" id="matcher">
     <div class="mhead"><h2>Your sleep match</h2><button class="demo-chip" id="demoChip" type="button"><span class="dot"></span><span id="demoTxt">Showing an example</span></button></div>
     <div class="progress"><i id="prog"></i></div>
 
+    <div class="mgrid"><div class="qs">
     <div class="q"><label class="t">1 · How do you mostly sleep?</label>
       <div class="opts" data-q="pos">
         <button class="opt" id="pos-side" data-v="side"><b>Side</b><small>On my side</small></button>
@@ -365,11 +440,13 @@ footer .top>div:first-child{grid-column:1/-1}
         <button class="opt" id="size-king" data-v="king"><b>King</b><small>5'0"</small></button>
         <button class="opt" id="size-superking" data-v="superking"><b>Super King</b><small>6'0"</small></button>
       </div></div>
+    </div>
 
     <div class="results" aria-live="polite">
       <div class="rh"><b>Your top matches</b><span id="count"></span></div>
       <div class="rlist" id="rlist"></div>
       <div class="ractions"><a href="#">Compare these 3</a><a href="#">Email me my matches</a></div>
+    </div>
     </div>
   </div>
 </div></section>
@@ -407,7 +484,7 @@ footer .top>div:first-child{grid-column:1/-1}
 </div></section>
 
 <section style="padding-top:0"><div class="wrap showroom3">
-  <div class="im"><img src="assets/andromeda.jpeg" alt="A made bed in a bedroom"></div>
+  <div class="im"><img src="assets/relyon-balmoral.jpg" alt="Mattress on display"></div>
   <div>
     <span class="kicker">Our showroom</span>
     <h2 class="serif">Rather <em>try before you buy?</em></h2>

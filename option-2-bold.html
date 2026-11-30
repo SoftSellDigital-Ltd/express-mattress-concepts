@@ -7,354 +7,358 @@
 <title>Express Mattress – Option 2 (Bold)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Dark plum retail site: real photography first, the logo chevron as the one graphic device, violet used sparingly */
 :root{
-  --night:#16011b; --plum-dk:#230025; --plum:#3f0541; --plum-2:#56105c; --accent:#c58bff;
-  --paper:#f7f3f8; --ink:#1b1020; --text:#4c4252; --muted:#b9a5bf; --line-dk:rgba(255,255,255,.12); --line:#e6dde9;
-  --r:10px;
+  --night:#14001a; --plum-dk:#230025; --plum:#3f0541; --plum-2:#5b0d63; --violet:#b76cff;
+  --accent:#c58bff; --cream:#f6f1f7; --ink:#14001a; --muted:#b9a5bf;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--night);color:#fff;font-size:16px;line-height:1.55;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--night);color:#fff;font-size:16px;line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
-h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.disp{font-family:Archivo,sans-serif;font-stretch:100%;font-weight:800;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+.cond{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 
-/* top bar + header */
-.topbar{background:var(--plum-dk);font-size:13px;color:#dcc8e1;border-bottom:1px solid var(--line-dk)}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:20px}
-.topbar b{color:#fff;font-weight:600}
-header{background:var(--night);border-bottom:1px solid var(--line-dk);position:sticky;top:0;z-index:30}
-header .wrap{display:flex;align-items:center;gap:36px;height:80px}
-.logo{width:170px;aspect-ratio:1/.378;overflow:hidden;flex:none}
+/* Nav */
+header{position:absolute;top:0;left:0;right:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px;gap:24px}
+.logo{width:200px;aspect-ratio:1/.378;overflow:hidden;flex:none}
 .logo img{width:129.7%;max-width:none;margin-left:-16.2%;margin-top:-8.65%}
-header nav{display:flex;gap:28px;font-weight:600;font-size:15px;flex:1}
-header nav a{padding:28px 0;border-bottom:2px solid transparent;color:#e9dcee}
-header nav a:hover{color:#fff;border-color:var(--accent)}
-header nav a.sale{color:var(--accent)}
-.icons{display:flex;gap:6px;align-items:center}
-.ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative}
-.ic:hover{background:rgba(255,255,255,.08)}
-.ic svg{width:21px;height:21px}
-.ic i{position:absolute;top:4px;right:3px;background:var(--accent);color:var(--night);font-style:normal;font-size:10.5px;font-weight:800;width:17px;height:17px;border-radius:50%;display:grid;place-items:center}
-.ic.menu{display:none}
+header nav{display:flex;gap:34px;font-weight:600;font-size:15px}
+header nav a{opacity:.85}
+header nav a:hover{opacity:1;color:var(--accent)}
+.hright{display:flex;gap:12px;align-items:center}
+.pill{border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.pill.solid{background:var(--accent);border-color:var(--accent);color:var(--night)}
+@media(max-width:1000px){header nav{display:none}.logo{width:150px}.hright .pill:first-child{display:none}}
 
-/* hero */
-.hero{position:relative;background:var(--plum-dk);overflow:hidden}
-.hero .grid{display:grid;grid-template-columns:1fr 1.15fr;min-height:600px}
-.hero .copy{padding:80px 48px 80px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
-.hero h1{font-size:clamp(46px,5.4vw,84px);margin:16px 0 20px}
-.hero h1 span{color:var(--accent)}
-.hero p{font-size:19px;color:#dccde1;max-width:470px}
-.btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;padding:15px 26px;border-radius:var(--r);transition:background .2s,color .2s;white-space:nowrap}
-.btn.solid{background:#fff;color:var(--plum)}
-.btn.solid:hover{background:var(--accent);color:var(--night)}
-.btn.line{border:1.5px solid rgba(255,255,255,.4)}
-.btn.line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.trust{display:flex;gap:22px;margin-top:36px;flex-wrap:wrap;font-size:14px;color:#dccde1}
-.trust span{display:flex;gap:8px;align-items:center}
-.trust svg{width:18px;height:18px;color:var(--accent);flex:none}
-.photo{position:relative;margin-right:calc(-1 * max(32px,(100vw - 1280px)/2 + 32px))}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:150px;background:var(--plum-dk);clip-path:polygon(0 0,40% 0,100% 50%,40% 100%,0 100%);z-index:1}
-.photo .tag{position:absolute;right:28px;bottom:28px;z-index:2;background:rgba(22,1,27,.82);backdrop-filter:blur(8px);border:1px solid var(--line-dk);border-radius:var(--r);padding:14px 18px;font-size:13.5px;color:#dccde1}
-.photo .tag b{display:block;color:#fff;font-size:15px}
-.photo .tag s{color:var(--muted)}
-.photo .tag em{font-style:normal;color:var(--accent);font-weight:700;font-size:16px}
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:max(760px,100vh);background:radial-gradient(ellipse at 80% 40%,#5b0d63 0%,var(--plum-dk) 40%,var(--night) 75%);overflow:hidden;display:flex;align-items:center}
+.hero .chev{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);width:62vw;max-width:900px;opacity:.95;filter:drop-shadow(0 40px 80px rgba(183,108,255,.35))}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:60px}
+.hero h1{font-size:clamp(52px,6.6vw,112px)}
+.hero .txt{max-width:58%}
+@media(max-width:1000px){.hero .txt{max-width:none}}
+.hero h1 .o{color:#e9dcef}
+.hero h1 .c{color:var(--accent)}
+.hero-row{display:flex;flex-direction:column;gap:30px;margin-top:36px}
+.hero-row p{max-width:430px;font-size:19px;color:#dccde1}
+.hero-row .btns{display:flex;gap:14px;flex-wrap:wrap}
+.big-btn{display:inline-flex;align-items:center;gap:14px;background:var(--accent);color:var(--night);font-family:Archivo;font-stretch:100%;font-weight:700;font-size:16px;padding:19px 30px;border-radius:999px;transition:.2s}
+.big-btn:hover{background:#fff;transform:translateY(-2px)}
+.big-btn.out{background:transparent;color:#fff;border:2px solid #fff}
+.big-btn.out:hover{background:#fff;color:var(--night)}
+.mat-wrap{position:absolute;right:5vw;top:50%;transform:translateY(-42%) rotate(-4deg);width:min(34vw,500px);z-index:1}
+.hero-mat{border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);border:6px solid rgba(255,255,255,.06)}
+.price-badge{position:absolute;left:-60px;top:-50px;z-index:3;width:150px;height:150px;border-radius:50%;background:var(--accent);color:var(--night);display:grid;place-items:center;text-align:center;transform:rotate(-12deg)}
+.price-badge b{font-family:Archivo;font-stretch:100%;font-weight:800;font-size:42px;line-height:.9;display:block}
+.price-badge span{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:1000px){.mat-wrap{display:none}.hero .chev{opacity:.35;width:100vw}}
 
-/* usp */
-.usps{border-top:1px solid var(--line-dk);border-bottom:1px solid var(--line-dk);background:var(--night)}
-.usps .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.usp{display:flex;gap:14px;align-items:center;padding:22px 20px;border-right:1px solid var(--line-dk)}
-.usp:first-child{padding-left:0}.usp:last-child{border:0}
-.usp svg{width:28px;height:28px;color:var(--accent);flex:none}
-.usp b{display:block;font-size:14.5px}
-.usp span{font-size:13px;color:var(--muted)}
+/* Ticker */
+.ticker{background:var(--accent);color:var(--night);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:5}
+.ticker .t{display:inline-flex;gap:46px;animation:tick 30s linear infinite;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.ticker .t span{display:inline-flex;align-items:center;gap:46px}
+.ticker .t span::after{content:"";width:16px;height:16px;background:var(--night);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}
+@keyframes tick{to{transform:translateX(-50%)}}
 
-section{padding:96px 0}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
-.head h2{font-size:clamp(32px,3.6vw,50px);margin-top:10px}
-.head a{font-weight:600;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
+section{padding:120px 0}
+.label{display:inline-flex;gap:10px;align-items:center;color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.label::before{content:"";width:34px;height:2px;background:var(--accent)}
+h2.disp{font-size:clamp(42px,5.6vw,88px)}
 
-/* categories */
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.cat .im{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--plum)}
-.cat .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.cat:hover .im img{transform:scale(1.04)}
-.cat h3{font-size:22px;margin:16px 0 4px;display:flex;justify-content:space-between;align-items:center}
-.cat h3::after{content:"→";color:var(--accent);font-family:Inter;font-weight:500;transition:transform .2s}
-.cat:hover h3::after{transform:translateX(4px)}
-.cat p{font-size:14px;color:var(--muted)}
+/* Category blocks */
+.cats{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:330px 330px;gap:16px;margin-top:60px}
+.cb{position:relative;border-radius:28px;overflow:hidden;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;transition:.3s;isolation:isolate}
+.cb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:.5s}
+.cb::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(20,0,26,.92));z-index:-1}
+.cb:hover img{transform:scale(1.06)}
+.cb h3{font-size:clamp(34px,3.6vw,56px)}
+.cb p{color:#dccde1;margin-top:8px}
+.cb .go{position:absolute;top:26px;right:26px;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--night);display:grid;place-items:center;font-size:24px;transition:.3s}
+.cb:hover .go{background:var(--accent);transform:rotate(-45deg)}
+.cb.tall{grid-row:span 2}
+.cb.cyan{background:var(--accent);color:var(--night)}
+.cb.cyan::before{display:none}
+.cb.cyan p{color:var(--plum)}
+.cb.cyan .go{background:var(--night);color:#fff}
+.cb.cyan .huge{font-family:Archivo;font-stretch:100%;font-weight:800;font-size:130px;line-height:.8;letter-spacing:-.04em}
+@media(max-width:1000px){.cats{grid-template-columns:1fr;grid-template-rows:none}.cb{min-height:300px}.cb.tall{grid-row:auto;min-height:420px}}
 
-/* offer */
-.offer{display:grid;grid-template-columns:1.1fr 1fr;background:var(--plum);border-radius:var(--r);overflow:hidden}
-.offer .tx{padding:56px}
-.offer h2{font-size:clamp(36px,4vw,58px);margin:12px 0 16px}
-.offer h2 span{color:var(--accent)}
-.offer p{color:#e2d2e7;max-width:440px;margin-bottom:28px}
-.offer .im{background:url("assets/relyon-balmoral.jpg") center/cover;min-height:380px}
-.brandlist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
-.brandlist span{font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;color:#f1e6f4}
+/* Luvia feature */
+.feature{background:var(--cream);color:var(--ink);border-radius:48px 48px 0 0;position:relative}
+.feature .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.feature .label{color:var(--plum)}
+.feature .label::before{background:var(--plum)}
+.feature h2{color:var(--plum)}
+.feature p.lead{font-size:20px;margin:26px 0 34px;color:#4a3c50;max-width:520px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--plum);margin-bottom:36px}
+.specs div{padding:20px 14px 0 0}
+.specs b{display:block;font-family:Archivo;font-stretch:100%;font-weight:800;font-size:36px;color:var(--plum);line-height:1}
+.specs span{font-size:14px;color:#6b5c71}
+.feature .big-btn{background:var(--plum);color:#fff}
+.feature .big-btn:hover{background:var(--night)}
+.feature .img{border-radius:36px;overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(63,5,65,.3)}
+.feature .img .stamp{position:absolute;top:24px;left:24px;background:var(--accent);color:var(--night);font-weight:800;padding:8px 16px;border-radius:999px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:1000px){.feature .grid{grid-template-columns:1fr}}
 
-/* light zone */
-.light{background:var(--paper);color:var(--ink)}
-.light .eyebrow{color:var(--plum-2)}
-.light .head a{color:var(--plum)}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.feature .im{border-radius:var(--r);overflow:hidden}
-.feature h2{font-size:clamp(36px,4.2vw,60px);margin:12px 0 18px;color:var(--plum)}
-.feature p{font-size:18px;color:var(--text);max-width:520px}
-.feature ul{list-style:none;margin:26px 0 32px;display:grid;gap:12px;border-top:1px solid var(--line);padding-top:22px}
-.feature li{display:flex;justify-content:space-between;gap:20px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.feature li span{color:var(--text)}
-.feature li b{color:var(--ink)}
-.light .btn.solid{background:var(--plum);color:#fff}
-.light .btn.solid:hover{background:var(--night)}
-.prow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.pc{display:flex;flex-direction:column}
-.pc .im{aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#fff;position:relative;border:1px solid var(--line)}
-.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.pc:hover .im img{transform:scale(1.03)}
-.pc .tg{position:absolute;top:12px;left:12px;background:var(--plum);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:6px;z-index:1}
-.pc small{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum-2)}
-.pc h3{font-family:Inter;font-weight:600;font-size:16.5px;letter-spacing:0;line-height:1.3;margin:4px 0 8px;color:var(--ink)}
-.pc .pr{font-family:Archivo;font-weight:700;font-size:20px;color:var(--ink);margin-top:auto}
-.pc .pr i{font-family:Inter;font-style:normal;font-weight:500;font-size:13px;color:var(--text)}
-.pc .pr s{font-family:Inter;font-weight:400;font-size:14px;color:#9a8fa0;margin-right:4px}
-.pc .pr.sale{color:#b3134f}
+/* Products */
+.products{background:var(--cream);color:var(--ink);padding-top:0}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:20px;flex-wrap:wrap}
+.ph h2{color:var(--plum)}
+.ph a{font-weight:700;border-bottom:2px solid var(--plum);color:var(--plum);padding-bottom:2px}
+.prow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:#fff;border-radius:26px;padding:14px;transition:.3s;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(63,5,65,.15)}
+.pc .im{border-radius:18px;overflow:hidden;aspect-ratio:1;position:relative;background:#f3eef4}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .tg{position:absolute;top:12px;left:12px;background:var(--night);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.pc .tg.s{background:#ff3d7f}
+.pc .b{padding:16px 8px 6px;display:flex;flex-direction:column;flex:1}
+.pc small{color:#8a7a90;font-weight:600;text-transform:uppercase;font-size:11.5px;letter-spacing:.1em}
+.pc h3{font-family:Archivo;font-stretch:100%;font-weight:800;font-size:20px;line-height:1.1;margin:6px 0 16px;color:var(--ink)}
+.pc .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.pc .pr{font-family:Archivo;font-stretch:100%;font-weight:800;font-size:26px;color:var(--plum)}
+.pc .pr s{font-size:15px;color:#a99bb0;font-weight:500;margin-right:6px}
+.pc .pr i{font-style:normal;font-size:12px;font-weight:600;color:#8a7a90;display:block;line-height:1}
+.pc .add{width:48px;height:48px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:22px;transition:.2s}
+.pc:hover .add{background:var(--accent);color:var(--night)}
+@media(max-width:1000px){.prow{grid-template-columns:1fr 1fr}}
 
-/* brands */
-.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.logos a{background:#fff;border-radius:var(--r);aspect-ratio:3/2;display:grid;place-items:center;padding:8px;opacity:.92;transition:opacity .2s,transform .2s}
-.logos a:hover{opacity:1;transform:translateY(-3px)}
-.logos img{width:100%;height:100%;object-fit:contain}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
+.stat{padding:50px 30px;border-right:1px solid rgba(255,255,255,.15)}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:clamp(46px,5vw,84px);color:var(--accent)}
+.stat span{color:var(--muted);font-size:15px}
+@media(max-width:1000px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}}
 
-/* showroom */
-.store{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.store .im{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
-.store .im img{width:100%;height:100%;object-fit:cover}
-.store h2{font-size:clamp(34px,3.8vw,54px);margin:12px 0 16px}
-.store p{color:#dccde1;font-size:17px;max-width:480px}
-.info{display:grid;margin:28px 0 32px;border-top:1px solid var(--line-dk)}
-.info div{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-dk)}
-.info small{width:84px;flex:none;color:var(--muted);font-size:13px;padding-top:2px}
-.info b{font-weight:600}
+/* Brands */
+.brandwall{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:50px;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:clamp(28px,3.4vw,52px);line-height:1;color:rgba(255,255,255,.22)}
+.brandwall a{transition:.2s}
+.brandwall a:hover{color:#fff}
+.brandwall a:nth-child(3n+2):hover{color:var(--accent)}
+.brandwall a:nth-child(3n):hover{color:var(--violet)}
 
-/* newsletter */
-.news{background:var(--plum);border-radius:var(--r);padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.news h2{font-size:clamp(28px,3vw,40px)}
-.news p{color:#e2d2e7;margin-top:8px}
-.news form{display:flex;gap:10px}
-.news input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:var(--r);color:#fff;padding:15px 18px;font:inherit;outline:0}
-.news input::placeholder{color:#cbb5d1}
-.news input:focus{border-color:var(--accent)}
-.news button{background:#fff;color:var(--plum);border:0;border-radius:var(--r);padding:0 24px;font:700 15px Inter;cursor:pointer}
+/* Showroom */
+.store{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:36px;overflow:hidden;background:var(--plum)}
+.store .tx{padding:64px}
+.store h2{font-size:clamp(44px,5vw,80px)}
+.store .info{display:grid;gap:18px;margin:34px 0 40px}
+.store .info div{display:flex;gap:16px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:18px}
+.store .info small{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px;width:90px;flex:none;padding-top:3px}
+.store .info b{font-size:19px;font-weight:600}
+.store .im{background:url("assets/andromeda.jpeg") center/cover;min-height:460px}
+@media(max-width:1000px){.store{grid-template-columns:1fr}.store .tx{padding:36px}}
 
-footer{padding:80px 0 96px;color:var(--muted);font-size:14px;border-top:1px solid var(--line-dk);margin-top:96px}
-footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;border-bottom:1px solid var(--line-dk);padding-bottom:40px}
+/* CTA band */
+.cta{background:var(--accent);color:var(--night);text-align:center;padding:110px 0;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(54px,9vw,150px)}
+.cta p{font-size:20px;margin:20px auto 36px;max-width:560px;font-weight:500}
+.cta form{display:flex;max-width:560px;margin:0 auto;background:var(--night);border-radius:999px;padding:6px}
+.cta input{flex:1;background:transparent;border:0;color:#fff;padding:16px 24px;font:inherit;font-size:17px;outline:0;min-width:0}
+.cta input::placeholder{color:#a08da8}
+.cta button{background:#fff;color:var(--night);border:0;border-radius:999px;padding:0 30px;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:15px;cursor:pointer}
+
+footer{padding:70px 0 40px;color:var(--muted);font-size:14px}
+footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:40px}
 footer .cols{display:flex;gap:70px;flex-wrap:wrap}
-footer h4{color:#fff;font-family:Archivo;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+footer h4{color:#fff;font-family:Archivo;text-transform:uppercase;font-size:14px;letter-spacing:.1em;margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:8px}
-footer a:hover{color:#fff}
+footer a:hover{color:var(--accent)}
 footer .bot{display:flex;justify-content:space-between;padding-top:24px;flex-wrap:wrap;gap:10px}
-footer .huge{display:block;width:100%;height:auto;margin-top:44px}
+footer{padding-bottom:96px}
+footer .huge{display:block;width:100%;height:auto;margin-top:44px;overflow:visible}
 footer .huge text{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.03em}
-
-@media(max-width:1000px){
-  header nav{display:none}
-  header .wrap{justify-content:space-between}
-  .ic.menu{display:grid}
-  .topbar .hide-m{display:none}
-  .hero .grid{grid-template-columns:1fr;min-height:0}
-  .hero .copy{padding:56px 0 40px}
-  .photo{margin:0 -32px;height:360px}
-  .photo::before{display:none}
-  .usps .wrap{grid-template-columns:1fr 1fr}
-  .usp{border-right:0;border-bottom:1px solid var(--line-dk);padding-left:0}
-  .cats,.prow{grid-template-columns:1fr 1fr}
-  .offer,.feature,.store,.news{grid-template-columns:1fr}
-  .logos{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:600px){
-  body{padding-bottom:60px}
-  .wrap{padding:0 18px}
-  .topbar .wrap{justify-content:center;font-size:12px}
-  header .wrap{height:66px}
-  .logo{width:132px}
-  .hero h1{font-size:44px}
-  .hero p{font-size:17px}
-  .btn{flex:1 1 150px;justify-content:center;padding:14px 16px;font-size:15px}
-  .trust{gap:10px 18px;font-size:13px}
-  .photo{margin:0 -18px;height:280px}
-  .photo .tag{right:14px;bottom:14px;padding:10px 14px}
-  .usp{padding:16px 0;gap:10px}
-  .usp svg{width:24px;height:24px}
-  .usp b{font-size:13.5px}
-  .usp span{font-size:12px}
-  section{padding:64px 0}
-  .head{margin-bottom:24px}
-  .cats,.prow{gap:14px}
-  .cat h3{font-size:18px;margin-top:10px}
-  .cat p{display:none}
-  .offer .tx{padding:28px}
-  .offer .im{min-height:220px}
-  .feature{gap:32px}
-  .feature p{font-size:16px}
-  .pc h3{font-size:14.5px}
-  .pc .pr{font-size:17px}
-  .store{gap:28px}
-  .news{padding:28px;gap:20px}
-  .news form{flex-direction:column}
-  .news button{padding:14px}
-  footer{padding:56px 0 90px;margin-top:64px}
-  footer .cols{gap:36px}
-}
-
-.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;gap:4px;align-items:center;background:#1a0420;border:1px solid #5b1268;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 13px Poppins,Manrope,Inter,system-ui,sans-serif;max-width:calc(100vw - 24px);overflow-x:auto;white-space:nowrap}.switch a{color:#e6d4ea;padding:8px 14px;border-radius:999px;text-decoration:none}.switch a:hover{background:#3f0541;color:#fff}.switch a.on{background:#fff;color:#3f0541}.switch span{color:#a58aad;font-weight:500;font-size:11.5px;padding:0 12px}@media(max-width:800px){.switch span{display:none}}
-.switch i{font-style:normal}@media(max-width:600px){.switch{font-size:12px;padding:4px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.switch a{padding:7px 11px}.switch i{display:none}}
+.note{position:fixed;bottom:16px;left:16px;background:#fff;color:#111;font-size:12px;padding:8px 14px;border-radius:999px;z-index:50;opacity:.9}
+@media(max-width:700px){.wrap{padding:0 18px}section{padding:80px 0}.hero h1{font-size:40px}.prow{grid-template-columns:1fr}.big-btn{padding:18px 24px;font-size:15px}.store .info div{flex-direction:column;gap:4px}}
 </style>
+<style>.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;gap:4px;align-items:center;background:#1a0420;border:1px solid #5b1268;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 13px Poppins,Manrope,Inter,system-ui,sans-serif;max-width:calc(100vw - 24px);overflow-x:auto;white-space:nowrap}.switch a{color:#e6d4ea;padding:8px 14px;border-radius:999px;text-decoration:none}.switch a:hover{background:#3f0541;color:#fff}.switch a.on{background:#fff;color:#3f0541}.switch span{color:#a58aad;font-weight:500;font-size:11.5px;padding:0 12px}@media(max-width:800px){.switch span{display:none}}</style>
+<style>/* mobile refinements */
+.pill.menu{display:none}
+.pill,.big-btn,.ticker .t span{white-space:nowrap}
+@media(max-width:1000px){
+.pill.menu{display:flex}
+header .wrap{height:78px}
+.hero{flex-direction:column;align-items:stretch;min-height:0}
+.hero .wrap{order:1;padding-top:118px;padding-bottom:40px}
+.mat-wrap{display:block;order:2;position:relative;right:auto;top:auto;transform:rotate(-2.5deg);width:auto;max-width:460px;margin:0 28px 70px auto}
+.price-badge{left:-18px;top:-34px;width:108px;height:108px}
+.price-badge b{font-size:30px}
+.price-badge span{font-size:10px}
+}
+@media(max-width:700px){
+body{padding-bottom:60px}
+.logo{width:140px}
+.pill{padding:9px 14px;font-size:13px}
+.hright{gap:8px}
+.pill.menu{font-size:0;padding:0;width:40px;height:40px;justify-content:center}
+.pill.menu::before{content:"☰";font-size:17px}
+.big-btn{font-size:14px!important;padding:16px 14px!important}
+.hero .wrap{padding-top:104px}
+.hero h1{font-size:46px}
+.hero-row{margin-top:24px;gap:24px}
+.hero-row p{font-size:17px}
+.hero-row .btns{gap:10px}
+.big-btn{flex:1 1 150px;justify-content:center;padding:16px 18px;font-size:15px}
+.mat-wrap{margin:0 18px 56px 40px}
+.ticker{padding:13px 0}
+.ticker .t{font-size:16px;gap:30px}
+.ticker .t span{gap:30px}
+.label{font-size:12px;margin-bottom:14px}
+h2.disp{font-size:40px}
+.cats{margin-top:32px;gap:12px}
+.cb{min-height:220px;padding:22px;border-radius:22px}
+.cb.tall{min-height:300px}
+.cb h3{font-size:32px}
+.cb .go{width:44px;height:44px;top:18px;right:18px;font-size:20px}
+.cb.cyan{grid-column:auto!important}
+.cb.cyan .huge{font-size:84px}
+.cb.cyan h3{font-size:26px!important}
+.feature{border-radius:30px 30px 0 0}
+.feature .grid{gap:40px}
+.feature p.lead{font-size:17px;margin:18px 0 24px}
+.specs b{font-size:28px}
+.specs span{font-size:12.5px}
+.ph{margin-bottom:24px}
+.prow{grid-template-columns:1fr 1fr;gap:12px}
+.pc{padding:10px;border-radius:20px}
+.pc .im{border-radius:14px}
+.pc .b{padding:12px 4px 4px}
+.pc h3{font-size:15px;margin:4px 0 12px}
+.pc small{font-size:10.5px}
+.pc .pr{font-size:20px}
+.pc .add{width:38px;height:38px;font-size:18px}
+.stat{padding:28px 16px}
+.stat span{font-size:13.5px}
+.brandwall{gap:10px 22px;font-size:26px;margin-top:28px}
+.store{border-radius:26px}
+.store .tx{padding:28px}
+.store .info{margin:24px 0 28px}
+.store .info b{font-size:16px}
+.store .im{min-height:240px}
+.cta{padding:70px 0}
+.cta h2{font-size:44px}
+.cta p{font-size:16px;padding:0 18px}
+.cta form{margin:0 18px}
+.cta input{padding:14px 16px;font-size:15px}
+.cta button{padding:0 18px;font-size:13px}
+footer .cols{gap:36px}
+}
+</style>
+<style>.switch i{font-style:normal}@media(max-width:600px){.switch{font-size:12px;padding:4px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.switch a{padding:7px 11px}.switch i{display:none}}</style>
 </head>
 <body>
 
-<div class="topbar"><div class="wrap">
-  <span><b>Free delivery</b> on top brands to UK mainland</span>
-  <span class="hide-m">Showroom open Mon–Sat, 9:30–4:30 · <b>01772 755 152</b></span>
-</div></div>
-
 <header><div class="wrap">
   <a class="logo" href="#"><img src="assets/logo-white.png" alt="Express Mattress"></a>
-  <nav><a href="#">Mattresses</a><a href="#">Beds &amp; Frames</a><a href="#">Pillows</a><a href="#">Brands</a><a href="#">Showroom</a><a class="sale" href="#">Offers</a></nav>
-  <div class="icons">
-    <a class="ic" href="#" aria-label="Search"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
-    <a class="ic" href="#" aria-label="Account"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
-    <a class="ic" href="#" aria-label="Basket"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11zM9 8V6a3 3 0 0 1 6 0v2"/></svg><i>2</i></a>
-    <a class="ic menu" href="#" aria-label="Menu"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
-  </div>
+  <nav><a href="#">Mattresses</a><a href="#">Beds &amp; Frames</a><a href="#">Pillows</a><a href="#">Brands</a><a href="#" style="color:var(--accent)">Offers</a></nav>
+  <div class="hright"><a class="pill" href="#">🔍 Search</a><a class="pill menu" href="#" aria-label="Menu">☰ Menu</a><a class="pill solid" href="#">Basket · 2</a></div>
 </div></header>
 
-<section class="hero" style="padding:0"><div class="wrap grid">
-  <div class="copy">
-    <span class="eyebrow">Premium brand stockists</span>
-    <h1>Your next mattress, <span>now.</span></h1>
-    <p>Sealy, Silentnight, Relyon, Nectar and more, delivered free to your door. Or come and try them first at our Tarleton showroom.</p>
-    <div class="btns"><a class="btn solid" href="#">Shop mattresses →</a><a class="btn line" href="#">Latest offers</a></div>
-    <div class="trust">
-      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Free rapid delivery</span>
-      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Pay in 3 with Klarna</span>
-      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>7-day money back</span>
+<section class="hero" style="padding:0">
+  <svg class="chev" viewBox="0 0 300 400" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b76cff"/><stop offset=".55" stop-color="#7a2a8c"/><stop offset="1" stop-color="#2a0640"/></linearGradient></defs><path d="M0 0h110l170 200-170 200H0l170-200z" fill="url(#g)"/></svg>
+  <div class="mat-wrap">
+    <div class="hero-mat"><img src="assets/luvia.png" alt="Luvia Relax mattress"></div>
+    <div class="price-badge"><div><span>From</span><b>£375</b><span>Free delivery</span></div></div>
+  </div>
+  <div class="wrap"><div class="txt">
+    <h1 class="disp">Your next<br><span class="o">mattress.</span><br><span class="c">Now.</span></h1>
+    <div class="hero-row">
+      <p>Big-name brands. Small-shop service. Free rapid delivery straight to your bedroom, and up to 30% off right now.</p>
+      <div class="btns"><a class="big-btn" href="#">Shop mattresses →</a><a class="big-btn out" href="#">See the offers</a></div>
     </div>
-  </div>
-  <div class="photo">
-    <img src="assets/andromeda.jpeg" alt="Andromeda bedstead in a bedroom">
-    <a class="tag" href="#">Pictured<b>Andromeda Bedstead</b><s>£279</s> <em>£249</em></a>
-  </div>
-</div></section>
+  </div></div>
+</section>
 
-<div class="usps"><div class="wrap">
-  <div class="usp"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Free delivery</b><span>On top brands, UK mainland</span></div></div>
-  <div class="usp"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>Spread the cost</b><span>Klarna &amp; PayPal</span></div></div>
-  <div class="usp"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><div><b>7-day money back</b><span>If it's not right for you</span></div></div>
-  <div class="usp"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg><div><b>Try before you buy</b><span>Tarleton showroom</span></div></div>
+<div class="ticker"><div class="t disp">
+  <span>Free rapid delivery</span><span>Up to 30% off top brands</span><span>Pay in 3 with Klarna</span><span>Tarleton showroom open Mon–Sat</span><span>7-day money back</span>
+  <span>Free rapid delivery</span><span>Up to 30% off top brands</span><span>Pay in 3 with Klarna</span><span>Tarleton showroom open Mon–Sat</span><span>7-day money back</span>
 </div></div>
 
 <section><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Shop the range</span><h2>Everything for a better night</h2></div><a href="#">View all products</a></div>
+  <div class="label">Shop the range</div>
+  <h2 class="disp">Sleep, <span style="color:var(--accent)">sorted.</span></h2>
   <div class="cats">
-    <a class="cat" href="#"><div class="im"><img src="assets/nectar-hybrid.webp" alt=""></div><h3>Mattresses</h3><p>Memory foam, pocket sprung &amp; hybrid</p></a>
-    <a class="cat" href="#"><div class="im"><img src="assets/shakespeare-merino.jpg" alt=""></div><h3>Beds &amp; Frames</h3><p>Wooden, metal &amp; upholstered</p></a>
-    <a class="cat" href="#"><div class="im"><img src="assets/hs-pillow.webp" alt=""></div><h3>Pillows</h3><p>Cooling to feather &amp; down</p></a>
-    <a class="cat" href="#"><div class="im"><img src="assets/breasley-uno.webp" alt=""></div><h3>Offers</h3><p>Save on the big names</p></a>
+    <a class="cb tall" href="#"><img src="assets/nectar-hybrid.webp" alt=""><span class="go">→</span><h3 class="disp" style="font-size:clamp(34px,3.6vw,50px)">Mattresses</h3><p>Memory foam, pocket sprung, hybrid. Every size, every feel.</p></a>
+    <a class="cb" href="#"><img src="assets/capricorn-frame.png" alt="" style="object-fit:contain;background:#ece4ee"><span class="go">→</span><h3 class="disp">Frames</h3><p>Wood, metal &amp; upholstered</p></a>
+    <a class="cb" href="#"><img src="assets/hs-pillow.webp" alt=""><span class="go">→</span><h3 class="disp">Pillows</h3><p>Cooling to feather &amp; down</p></a>
+    <a class="cb cyan" href="#" style="grid-column:span 2"><span class="go">→</span><div class="huge">-30%</div><h3 class="disp" style="font-size:40px;margin-top:10px">Huge brand savings</h3><p>Sealy, Relyon, Silentnight, Nectar &amp; more</p></a>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="offer">
-    <div class="tx">
-      <span class="eyebrow">Brand savings</span>
-      <h2>Up to <span>30% off</span> premium mattresses</h2>
-      <p>Big-name mattresses for less than the high-street chains, and delivered free.</p>
-      <div class="brandlist"><span>Relyon</span><span>Sealy</span><span>Silentnight</span><span>Nectar</span><span>Shakespeare</span></div>
-      <a class="btn solid" href="#">Shop the offers →</a>
-    </div>
-    <div class="im" role="img" aria-label="Relyon Balmoral mattress"></div>
-  </div>
-</div></section>
-
-<div class="light">
-<section><div class="wrap feature">
-  <div class="im"><img src="assets/luvia.png" alt="Luvia Relax mattress"></div>
+<section class="feature"><div class="wrap grid">
   <div>
-    <span class="eyebrow">Only at Express Mattress</span>
-    <h2>The Luvia Relax</h2>
-    <p>Our own mattress, made for us. A plush pillow top over pocket springs, at a price the big brands can't match.</p>
-    <ul>
-      <li><span>Comfort</span><b>Pillow top</b></li>
-      <li><span>Support</span><b>Pocket springs</b></li>
-      <li><span>Price</span><b>From £375</b></li>
-      <li><span>Delivery</span><b>Free</b></li>
-    </ul>
-    <a class="btn solid" href="#">View the Luvia →</a>
+    <div class="label">Our own range</div>
+    <h2 class="disp">Meet<br>Luvia.</h2>
+    <p class="lead">Designed by us, built for deep, uninterrupted sleep. A plush pillow top over individually pocketed springs, finished in our signature charcoal &amp; violet.</p>
+    <div class="specs"><div><b>£375</b><span>From, any size</span></div><div><b>Free</b><span>Rapid delivery</span></div><div><b>7</b><span>Day money back</span></div></div>
+    <a class="big-btn" href="#">Discover Luvia →</a>
   </div>
+  <div class="img"><span class="stamp">Exclusive</span><img src="assets/luvia.png" alt="Luvia Relax mattress"></div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Best sellers</span><h2 style="color:var(--plum)">Customer favourites</h2></div><a href="#">Shop all mattresses</a></div>
+<section class="products"><div class="wrap">
+  <div class="ph"><h2 class="disp" style="font-size:clamp(44px,6vw,90px)">Best sellers</h2><a href="#">Shop all mattresses →</a></div>
   <div class="prow">
-    <a class="pc" href="#"><div class="im"><img src="assets/nectar-memory.webp" alt=""></div><small>Nectar</small><h3>Memory Foam Mattress</h3><div class="pr"><i>From </i>£349</div></a>
-    <a class="pc" href="#"><div class="im"><img src="assets/shakespeare-merino.jpg" alt=""></div><small>Shakespeare</small><h3>Natural Merino 1500</h3><div class="pr"><i>From </i>£458</div></a>
-    <a class="pc" href="#"><div class="im"><img src="assets/breasley-uno.webp" alt=""></div><small>Breasley</small><h3>Uno Comfort Pocket Memory 2000</h3><div class="pr"><i>From </i>£306</div></a>
-    <a class="pc" href="#"><div class="im"><span class="tg">Sale</span><img src="assets/hs-pillow.webp" alt=""></div><small>Harrison Spinks</small><h3>Luxury Box Pillow</h3><div class="pr sale"><s>£59</s>£45</div></a>
-  </div>
-</div></section>
-</div>
-
-<section><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Authorised stockists</span><h2>The brands you trust</h2></div><a href="#">All brands</a></div>
-  <div class="logos">
-    <a href="#"><img src="assets/brands/1Sealy.webp" alt="Sealy"></a>
-    <a href="#"><img src="assets/brands/7SN.webp" alt="Silentnight"></a>
-    <a href="#"><img src="assets/brands/10Relyon.webp" alt="Relyon"></a>
-    <a href="#"><img src="assets/brands/5Nectar.webp" alt="Nectar"></a>
-    <a href="#"><img src="assets/brands/11Shakes.webp" alt="Shakespeare Beds"></a>
-    <a href="#"><img src="assets/brands/8Mlily.webp" alt="MLILY"></a>
+    <a class="pc" href="#"><div class="im"><img src="assets/nectar-memory.webp" alt=""></div><div class="b"><small>Nectar</small><h3>Memory Foam Mattress</h3><div class="ft"><div class="pr"><i>From</i>£349</div><span class="add">+</span></div></div></a>
+    <a class="pc" href="#"><div class="im"><span class="tg">Top pick</span><img src="assets/shakespeare-merino.jpg" alt=""></div><div class="b"><small>Shakespeare</small><h3>Natural Merino 1500</h3><div class="ft"><div class="pr"><i>From</i>£458</div><span class="add">+</span></div></div></a>
+    <a class="pc" href="#"><div class="im"><img src="assets/breasley-uno.webp" alt=""></div><div class="b"><small>Breasley</small><h3>Uno Comfort Pocket Memory 2000</h3><div class="ft"><div class="pr"><i>From</i>£306</div><span class="add">+</span></div></div></a>
+    <a class="pc" href="#"><div class="im"><span class="tg s">Sale</span><img src="assets/andromeda.jpeg" alt=""></div><div class="b"><small>Bedsteads</small><h3>Andromeda Bedstead</h3><div class="ft"><div class="pr"><i>&nbsp;</i><s>£279</s>£249</div><span class="add">+</span></div></div></a>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap store">
-  <div class="im"><img src="assets/relyon-balmoral.jpg" alt="Mattress on display"></div>
-  <div>
-    <span class="eyebrow">Visit us</span>
-    <h2>Try before you buy in Tarleton</h2>
-    <p>Lie down on the mattresses you're considering. Our team will help you compare feel, support and price.</p>
-    <div class="info">
-      <div><small>Address</small><b>Blackgate Lane Retail Park, Tarleton PR4 6NP</b></div>
-      <div><small>Opening</small><b>Mon–Sat, 9:30am – 4:30pm</b></div>
-      <div><small>Phone</small><b>01772 755 152</b></div>
+<section style="padding-bottom:60px"><div class="wrap">
+  <div class="stats">
+    <div class="stat"><b class="disp">Free</b><span>Rapid delivery on top brands</span></div>
+    <div class="stat"><b class="disp">30%</b><span>Off premium names, right now</span></div>
+    <div class="stat"><b class="disp">3×</b><span>Interest-free payments with Klarna</span></div>
+    <div class="stat"><b class="disp">7</b><span>Days to change your mind</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:60px"><div class="wrap">
+  <div class="label">Authorised stockists</div>
+  <h2 class="disp">The names<br>you trust.</h2>
+  <div class="brandwall"><a href="#">Sealy</a><a href="#">Silentnight</a><a href="#">Relyon</a><a href="#">Nectar</a><a href="#">Breasley</a><a href="#">Dunlopillo</a><a href="#">MLILY</a><a href="#">Dormeo</a><a href="#">Shakespeare</a><a href="#">Harrison Spinks</a><a href="#">Baker &amp; Wells</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="store">
+    <div class="tx">
+      <div class="label">Try before you buy</div>
+      <h2 class="disp">Come lie<br>down.</h2>
+      <div class="info">
+        <div><small>Where</small><b>Blackgate Lane Retail Park, Tarleton PR4 6NP</b></div>
+        <div><small>When</small><b>Mon–Sat · 9:30am – 4:30pm</b></div>
+        <div><small>Call</small><b>01772 755 152</b></div>
+      </div>
+      <a class="big-btn" href="#">Get directions →</a>
     </div>
-    <a class="btn solid" href="#">Get directions →</a>
+    <div class="im"></div>
   </div>
 </div></section>
 
-<div class="wrap"><div class="news">
-  <div><h2>Offers, straight to your inbox</h2><p>Be first to hear about sales and new arrivals.</p></div>
-  <form onsubmit="return false"><input type="email" placeholder="Your email address" aria-label="Email address"><button>Sign up</button></form>
-</div></div>
+<div class="cta">
+  <h2 class="disp">Join the sleep<br>revolution.</h2>
+  <p>First dibs on flash sales, new arrivals and sleep tips. No spam, just better sleep.</p>
+  <form onsubmit="return false"><input placeholder="Your email address"><button>Sign me up</button></form>
+</div>
 
 <footer><div class="wrap">
   <div class="top">
     <div><a class="logo" href="#" style="display:block;margin-bottom:16px"><img src="assets/logo-white.png" alt="Express Mattress"></a><p>Support Mon–Sat 9:30–4:30 · 01772 755 152</p></div>
     <div class="cols">
-      <div><h4>Shop</h4><ul><li><a href="#">Mattresses</a></li><li><a href="#">Beds &amp; Frames</a></li><li><a href="#">Pillows</a></li><li><a href="#">Offers</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="#">Mattresses</a></li><li><a href="#">Frames</a></li><li><a href="#">Pillows</a></li><li><a href="#">Offers</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="#">Contact</a></li><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Terms</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Showroom</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></div>
     </div>
   </div>
   <div class="bot"><span>© 2026 Express Mattress Ltd</span><span>Klarna · PayPal · Visa · Mastercard</span></div>
-  <svg class="huge" viewBox="0 0 1000 140" role="img" aria-label="Express Mattress"><defs><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b76cff" stop-opacity=".18"/><stop offset="1" stop-color="#b76cff" stop-opacity=".03"/></linearGradient></defs><text x="0" y="118" font-size="142" textLength="880" lengthAdjust="spacingAndGlyphs" fill="url(#wm)">Express Mattress</text><path d="M906 12h38l56 58-56 58h-38l56-58z" fill="url(#wm)"/></svg>
+  <svg class="huge" viewBox="0 0 1000 140" role="img" aria-label="Express Mattress"><defs><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b76cff" stop-opacity=".22"/><stop offset="1" stop-color="#b76cff" stop-opacity=".03"/></linearGradient></defs><text x="0" y="118" font-size="142" textLength="880" lengthAdjust="spacingAndGlyphs" fill="url(#wm)">Express Mattress</text><path d="M906 12h38l56 58-56 58h-38l56-58z" fill="url(#wm)"/></svg>
 </div></footer>
 
 <nav class="switch" aria-label="Concept options"><a href="index.html">All<i> concepts</i></a><a href="option-1-refined.html" data-o="1"><i>Option </i>1 · Refined</a><a href="option-2-bold.html" class="on" data-o="2"><i>Option </i>2 · Bold</a><a href="option-3-sleep-match.html" data-o="3"><i>Option </i>3 · Sleep Match</a><span>Concept by SoftSell Digital · not the live site</span></nav>
