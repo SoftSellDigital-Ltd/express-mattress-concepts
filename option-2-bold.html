@@ -170,7 +170,9 @@ footer h4{color:#fff;font-family:Archivo;text-transform:uppercase;font-size:14px
 footer ul{list-style:none;display:grid;gap:8px}
 footer a:hover{color:var(--accent)}
 footer .bot{display:flex;justify-content:space-between;padding-top:24px;flex-wrap:wrap;gap:10px}
-footer .huge{font-size:clamp(60px,15vw,250px);color:rgba(255,255,255,.04);margin-top:30px;white-space:nowrap;overflow:hidden}
+footer{padding-bottom:96px}
+footer .huge{display:block;width:100%;height:auto;margin-top:44px;overflow:visible}
+footer .huge text{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.03em}
 .note{position:fixed;bottom:16px;left:16px;background:#fff;color:#111;font-size:12px;padding:8px 14px;border-radius:999px;z-index:50;opacity:.9}
 @media(max-width:700px){.wrap{padding:0 18px}section{padding:80px 0}.hero h1{font-size:40px}.prow{grid-template-columns:1fr}.big-btn{padding:18px 24px;font-size:15px}.store .info div{flex-direction:column;gap:4px}}
 </style>
@@ -356,7 +358,7 @@ footer .cols{gap:36px}
     </div>
   </div>
   <div class="bot"><span>© 2026 Express Mattress Ltd</span><span>Klarna · PayPal · Visa · Mastercard</span></div>
-  <div class="huge disp">Express Mattress</div>
+  <svg class="huge" viewBox="0 0 1000 140" role="img" aria-label="Express Mattress"><defs><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b76cff" stop-opacity=".22"/><stop offset="1" stop-color="#b76cff" stop-opacity=".03"/></linearGradient></defs><text x="0" y="118" font-size="142" textLength="880" lengthAdjust="spacingAndGlyphs" fill="url(#wm)">Express Mattress</text><path d="M906 12h38l56 58-56 58h-38l56-58z" fill="url(#wm)"/></svg>
 </div></footer>
 
 <nav class="switch" aria-label="Concept options"><a href="index.html">All<i> concepts</i></a><a href="option-1-refined.html" data-o="1"><i>Option </i>1 · Refined</a><a href="option-2-bold.html" class="on" data-o="2"><i>Option </i>2 · Bold</a><a href="option-3-sleep-match.html" data-o="3"><i>Option </i>3 · Sleep Match</a><span>Concept by SoftSell Digital · not the live site</span></nav>
