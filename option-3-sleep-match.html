@@ -106,7 +106,11 @@ header nav a:hover:not(.on){background:var(--mist)}
 .ritem .p i{display:block;font-family:Manrope;font-style:normal;font-size:11px;color:var(--text);font-weight:500}
 .ritem .p em{display:block;font-family:Manrope;font-style:normal;font-size:12px;font-weight:800;color:var(--rose);margin-top:4px}
 .ritem.top{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box}
-.ritem.top .tbadge{display:inline-block;background:var(--grad);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.ritem .tbadge{display:inline-block;background:var(--mist);color:var(--plum);font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.ritem.r-value .tbadge{background:#ffe7da;color:#9a4521}
+.ritem.r-runner .tbadge{background:#efe6fb;color:#5b1f8a}
+.ritem.r-value .why span:first-child{background:#ffe7da;color:#9a4521}
+.ritem.r-best .tbadge{display:inline-block;background:var(--grad);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
 .ractions{display:flex;gap:8px;margin-top:12px}
 .ractions a{flex:1;text-align:center;font-weight:700;font-size:14px;padding:11px;border-radius:999px}
 .ractions a:first-child{background:var(--plum);color:#fff}
@@ -571,12 +575,21 @@ function render(){
   $('prog').style.width=((answered+(state.size?1:0))/4*100)+'%';
   document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',state[g.dataset.q]===b.dataset.v)));
   const all=P.map(score);
-  const list=all.sort((a,b)=>b.s-a.s).slice(0,3);
+  // best match first, a cheaper alternative second, the runner-up third
+  const ranked=all.sort((a,b)=>b.s-a.s||a.p-b.p);
+  const best=ranked[0];
+  const rest=ranked.slice(1);
+  const cheaper=rest.filter(x=>x.p<best.p);
+  const value=cheaper.length?cheaper[0]:rest.slice().sort((a,b)=>a.p-b.p)[0];
+  const runner=rest.find(x=>x!==value);
+  const list=[{...best,role:'best',label:'Best match'},{...value,role:'value',label:'Better value'},{...runner,role:'runner',label:'Runner-up'}];
+  if(value.p<best.p)list[1].why=[`£${best.p-value.p} less than your best match`,...value.why].slice(0,3);
+  else{list[0].label='Best match · Best price';list[1].label='Next lowest price';}
   $('count').textContent=state.size?`Shown in ${sizeName[state.size]}`:`Top 3 of ${P.length}`;
   $('rlist').innerHTML=list.length?list.map((x,i)=>`
-    <a class="ritem ${i===0&&answered?'top':''}" href="#">
+    <a class="ritem ${i===0&&answered?'top':''} r-${x.role}" href="#">
       <img src="assets/${x.img}" alt="">
-      <div><small>${x.b}</small>${i===0&&answered?'<span class="tbadge">Best match</span>':''}<h4>${x.n}</h4>
+      <div><small>${x.b}</small><span class="tbadge">${x.label}</span><h4>${x.n}</h4>
         <div class="why">${x.why.map(w=>`<span>${w}</span>`).join('')}</div>
         ${answered?`<div class="mbar"><i style="width:${x.s}%"></i></div>`:''}</div>
       <div class="p"><i>from</i>£${x.p.toLocaleString()}${answered?`<em>${x.s}% match</em>`:''}</div>
