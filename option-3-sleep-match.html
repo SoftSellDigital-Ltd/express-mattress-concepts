@@ -378,6 +378,16 @@ footer .top>div:first-child{grid-column:1/-1}
   .match-head .lead{font-size:16px}
   .match-head .skip{display:inline-block}
 }
+
+/* promo band (from option 2, restyled) */
+.oticker{position:relative;z-index:5;margin:-22px -12px 0;transform:rotate(-1deg);overflow:hidden;white-space:nowrap;padding:15px 0;background:linear-gradient(100deg,var(--accent),var(--rose) 75%,var(--peach));color:var(--plum-dk);box-shadow:0 10px 30px -12px rgba(35,0,37,.45)}
+.oticker .t{display:inline-flex;gap:40px;animation:otick 38s linear infinite;font-family:Manrope,sans-serif;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.oticker .t span{display:inline-flex;align-items:center;gap:40px}
+.oticker .t span::after{content:"";width:11px;height:11px;background:var(--plum-dk);opacity:.75;clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}
+.oticker:hover .t{animation-play-state:paused}
+@keyframes otick{to{transform:translateX(-50%)}}
+@media(max-width:600px){.oticker{padding:11px 0;margin-top:-14px}.oticker .t{font-size:12px;gap:26px;letter-spacing:.12em}.oticker .t span{gap:26px}}
+@media(prefers-reduced-motion:reduce){.oticker .t{animation:none}}
 </style>
 </head>
 <body>
@@ -404,6 +414,11 @@ footer .top>div:first-child{grid-column:1/-1}
     <a class="tag" href="#">Pictured<b>Polaris Bed Frame</b><em>£430</em></a>
   </div>
 </div></section>
+
+<div class="oticker" aria-label="Free rapid delivery, up to 30% off top brands, pay in 3 with Klarna, 7-day money back"><div class="t" aria-hidden="true">
+  <span>Free rapid delivery</span><span>Up to 30% off top brands</span><span>Pay in 3 with Klarna</span><span>7-day money back</span><span>Sealy, Silentnight, Relyon &amp; more</span>
+  <span>Free rapid delivery</span><span>Up to 30% off top brands</span><span>Pay in 3 with Klarna</span><span>7-day money back</span><span>Sealy, Silentnight, Relyon &amp; more</span>
+</div></div>
 
 <section class="hero match-sec" id="find"><div class="wrap">
   <div class="match-head">
