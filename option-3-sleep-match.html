@@ -388,13 +388,17 @@ footer .top>div:first-child{grid-column:1/-1}
 @keyframes otick{to{transform:translateX(-50%)}}
 @media(max-width:600px){.oticker{padding:11px 0;margin-top:-14px}.oticker .t{font-size:12px;gap:26px;letter-spacing:.12em}.oticker .t span{gap:26px}}
 @media(prefers-reduced-motion:reduce){.oticker .t{animation:none}}
+
+/* header nav: keep labels on one line, hide before it gets cramped */
+header nav a{white-space:nowrap}
+@media(max-width:1120px){header nav{display:none}}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
   <a class="logo" href="#"><img src="assets/logo-dark.webp" alt="Express Mattress – Your next mattress, now"></a>
-  <nav><a class="on" href="#matcher">Find my mattress</a><a href="#">Mattresses</a><a href="#">Beds</a><a href="#">Pillows</a><a href="#">Offers</a></nav>
+  <nav><a class="on" href="#matcher">Find my mattress</a><a href="#">Mattresses</a><a href="#">Beds</a><a href="#">Pillows</a><a href="#advice">Sleep advice</a><a href="#">Offers</a></nav>
   <div class="hr">
     <a class="circle" href="#" aria-label="Search"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
     <a class="circle" href="#" aria-label="Basket"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11zM9 8V6a3 3 0 0 1 6 0v2"/></svg><i>2</i></a>
@@ -532,7 +536,7 @@ footer .top>div:first-child{grid-column:1/-1}
   <div class="brandrow"><a href="#">Sealy</a><a href="#">Silentnight</a><a href="#">Relyon</a><a href="#">Nectar</a><a href="#">Breasley</a><a href="#">Dunlopillo</a><a href="#">MLILY</a><a href="#">Dormeo</a><a href="#">Shakespeare</a><a href="#">Harrison Spinks</a><a href="#">Baker &amp; Wells</a></div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
+<section style="padding-top:0" id="advice"><div class="wrap">
   <div class="sh" style="margin-bottom:30px"><span class="kicker">The sleep journal</span><h2 class="serif" style="font-size:36px">Advice from people who <em>know beds</em></h2></div>
   <div class="journal">
     <a class="jbig" href="#"><small>Buying guide · 6 min read</small><h3 class="serif">Choosing the right mattress for your sleeping position</h3><span style="font-weight:700;color:var(--plum)">Read the guide →</span></a>
